@@ -22,6 +22,10 @@ const projects = defineCollection({
       /** Farba akcentu */
       accent: z.enum(['primary', 'secondary']).default('primary'),
       url: z.url().optional(),
+      /** Dá sa web vložiť naživo (iframe)? */
+      embed: z.boolean().default(true),
+      /** Záložné zábery celej stránky, ak web vkladanie nepovoľuje */
+      screens: z.object({ desktop: z.string(), mobile: z.string() }).optional(),
       /** Zobraziť na úvodnej stránke */
       featured: z.boolean().default(true),
       /** Poradie */

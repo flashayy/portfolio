@@ -3,6 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
 import { setupContact } from './contact';
+import { setupShowcase } from './showcase';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -35,6 +36,7 @@ export async function boot() {
   setupNavigation();
   setupIndexFilter();
   setupContact((el, offset) => scrollTo(el, false, offset), reduceMotion);
+  setupShowcase(reduceMotion);
   if (finePointer && !reduceMotion) {
     setupCursor();
     setupMagnetic();

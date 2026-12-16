@@ -1,0 +1,858 @@
+---
+import { t } from '../data/content';
+import type { Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  url: string;
+  title: string;
+  embed: boolean;
+  screens?: { desktop: string; mobile: string };
+}
+const { lang, url, title, embed, screens } = Astro.props;
+const c = t(lang).showcase;
+const host = new URL(url).hostname.replace(/^www\./, '');
+const live = embed || !screens;
+
+const dock = [
+  { name: 'Finder', bg: 'linear-gradient(160deg,#6fc3ff,#1f6fe5)', glyph: 'M6 5h12v14H6z M12 5v14 M8.5 10h.01 M15.5 10h.01 M9 15c1.8 1.2 4.2 1.2 6 0' },
+  { name: 'Safari', bg: 'linear-gradient(160deg,#e9f4ff,#7fb8ff)', glyph: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M15.5 8.5l-2 5-5 2 2-5z', active: true },
+  { name: 'Mail', bg: 'linear-gradient(160deg,#7dd1ff,#2a7cf0)', glyph: 'M4 7h16v10H4z M4 7l8 6 8-6' },
+  { name: 'Figma', bg: 'linear-gradient(160deg,#2b2b2b,#111)', glyph: 'M9 4h3v5H9a2.5 2.5 0 0 1 0-5z M12 4h3a2.5 2.5 0 0 1 0 5h-3z M9 9h3v5H9a2.5 2.5 0 0 1 0-5z M15 11.5a2.5 2.5 0 1 1 0 .01 M9 14h3v2.5A2.5 2.5 0 1 1 9 14z' },
+  { name: 'Code', bg: 'linear-gradient(160deg,#3aa0ff,#0b5fc4)', glyph: 'M9 8l-4 4 4 4 M15 8l4 4-4 4' },
+  { name: 'Music', bg: 'linear-gradient(160deg,#ff6b88,#fa2d55)', glyph: 'M10 17V7l9-2v10 M10 17a2 2 0 1 1-4 0a2 2 0 1 1 4 0z M19 15a2 2 0 1 1-4 0a2 2 0 1 1 4 0z' },
+  { name: 'Portfolio', bg: 'linear-gradient(160deg,#ff4da6,#c70063)', glyph: 'M5 6l7 12 7-12 M9 6l3 5 3-5' },
+];
+---
+
+<section class="showcase" data-showcase data-mode="desktop" aria-label={`${c.label}: ${title}`}>
+  <div class="showcase__stage" data-showcase-stage>
+    <div class="showcase__head" data-showcase-head>
+      <span class="label mono">{c.label}</span>
+      <div class="showcase__switch" role="group" aria-label={c.device}>
+        <span class="showcase__pill" aria-hidden="true"></span>
+        <button type="button" class="mono" data-device-btn="desktop" aria-pressed="true">{c.desktop}</button>
+        <button type="button" class="mono" data-device-btn="mobile" aria-pressed="false">{c.mobile}</button>
+      </div>
+    </div>
+
+    <!-- MacBook -->
+    <div class="mac" data-device="desktop">
+      <div class="mac__scene" data-mac>
+        <div class="mac__deck" aria-hidden="true">
+          <span class="mac__keys"></span>
+          <span class="mac__pad"></span>
+        </div>
+        <div class="mac__front" aria-hidden="true"><span></span></div>
+        <div class="mac__lid" data-mac-lid>
+          <div class="mac__lid-back" aria-hidden="true"></div>
+          <div class="mac__bezel">
+            <span class="mac__notch" aria-hidden="true"></span>
+            <div class="mac__screen" data-screen>
+              <div class="os" data-vscreen data-w="1512" data-h="982">
+                <div class="os__wall" aria-hidden="true"></div>
+                <div class="os__menubar" aria-hidden="true">
+                  <span class="os__logo"></span>
+                  <b>Safari</b>
+                  {c.menu.map((m) => <span>{m}</span>)}
+                  <span class="os__spacer"></span>
+                  <svg viewBox="0 0 24 24" class="os__ico"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01" /></svg>
+                  <span class="os__battery"><i></i></span>
+                  <span data-clock="desktop"></span>
+                </div>
+
+                <div class="os__window">
+                  <div class="os__toolbar">
+                    <span class="os__lights">
+                      <button type="button" class="os__light os__light--red" data-fs-exit aria-label={c.exit} tabindex="-1"></button>
+                      <span class="os__light os__light--yellow" aria-hidden="true"></span>
+                      <button type="button" class="os__light os__light--green" data-fs aria-label={c.fullscreen}></button>
+                    </span>
+                    <span class="os__nav" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
+                      <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
+                    </span>
+                    <span class="os__address">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z" /></svg>
+                      {host}
+                    </span>
+                    <span class="os__tools">
+                      <button type="button" data-reload aria-label={c.reload}>
+                        <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" /></svg>
+                      </button>
+                      <a href={url} target="_blank" rel="noopener noreferrer" aria-label={c.open}>
+                        <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" /></svg>
+                      </a>
+                    </span>
+                  </div>
+                  <div class="os__view" data-view>
+                    {
+                      live ? (
+                        <iframe data-src={url} title={`${c.frame}: ${title}`} loading="lazy" tabindex="-1" />
+                      ) : (
+                        <div class="os__snap" data-snap tabindex="-1" role="img" aria-label={`${c.snapshot}: ${title}`}>
+                          <img data-src={screens!.desktop} alt="" />
+                        </div>
+                      )
+                    }
+                    <button type="button" class="showcase__activate" data-activate>
+                      <span class="showcase__activate-pill">{c.activate}</span>
+                    </button>
+                  </div>
+                </div>
+
+                <nav class="os__dock" aria-hidden="true">
+                  {
+                    dock.map((d) => (
+                      <span class:list={['os__app', { 'is-active': d.active }]} style={`--bg:${d.bg}`} title={d.name}>
+                        <svg viewBox="0 0 24 24"><path d={d.glyph} /></svg>
+                      </span>
+                    ))
+                  }
+                </nav>
+              </div>
+              <span class="mac__glare" aria-hidden="true"></span>
+              <span class="mac__off" data-screen-off aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- iPhone -->
+    <div class="phone" data-device="mobile">
+      <div class="phone__body" data-phone>
+        <span class="phone__btn phone__btn--action" aria-hidden="true"></span>
+        <span class="phone__btn phone__btn--up" aria-hidden="true"></span>
+        <span class="phone__btn phone__btn--down" aria-hidden="true"></span>
+        <span class="phone__btn phone__btn--power" aria-hidden="true"></span>
+        <div class="phone__screen" data-screen>
+          <div class="ios" data-vscreen data-w="393" data-h="852">
+            <div class="ios__status" aria-hidden="true">
+              <span data-clock="mobile"></span>
+              <span class="ios__island"></span>
+              <span class="ios__icons">
+                <svg viewBox="0 0 24 24"><path d="M3 18h2v-3H3zM8 18h2v-6H8zM13 18h2V9h-2zM18 18h2V6h-2z" /></svg>
+                <svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01" /></svg>
+                <span class="os__battery"><i></i></span>
+              </span>
+            </div>
+            <div class="ios__view" data-view>
+              {
+                live ? (
+                  <iframe data-src={url} title={`${c.frame}: ${title}`} loading="lazy" tabindex="-1" />
+                ) : (
+                  <div class="os__snap" data-snap tabindex="-1" role="img" aria-label={`${c.snapshot}: ${title}`}>
+                    <img data-src={screens!.mobile} alt="" />
+                  </div>
+                )
+              }
+              <button type="button" class="showcase__activate" data-activate>
+                <span class="showcase__activate-pill">{c.activateTouch}</span>
+              </button>
+            </div>
+            <div class="ios__bar" aria-hidden="true">
+              <span class="ios__address">
+                <span>aA</span>
+                <b>{host}</b>
+                <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" /></svg>
+              </span>
+              <span class="ios__home"></span>
+            </div>
+          </div>
+          <span class="mac__off" data-screen-off aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .showcase {
+    position: relative;
+    margin-top: clamp(4rem, 9vw, 8rem);
+  }
+  .showcase__head {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(1rem, 3svh, 2rem);
+    translate: -50% 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    white-space: nowrap;
+    padding: 5px 5px 5px 1.25rem;
+    border-radius: 999px;
+    border: 1px solid var(--faint);
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 12px 40px rgb(0 0 0 / 0.25);
+  }
+
+  /* Prepínač zariadení */
+  .showcase__switch {
+    position: relative;
+    display: inline-grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--faint);
+  }
+  .showcase__switch button {
+    position: relative;
+    z-index: 1;
+    padding: 0.6rem 1.1rem;
+    border-radius: 999px;
+    color: var(--muted);
+    transition: color 0.4s var(--ease-out);
+  }
+  .showcase__switch button[aria-pressed='true'] {
+    color: var(--btn-fg);
+  }
+  .showcase__switch button:focus-visible {
+    outline: 2px solid var(--accent-fg);
+    outline-offset: 2px;
+  }
+  .showcase__pill {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: calc(50% - 4px);
+    border-radius: 999px;
+    background: var(--btn-bg);
+    transition: translate 0.55s var(--ease-out);
+  }
+  [data-mode='mobile'] .showcase__pill {
+    translate: 100% 0;
+  }
+
+  .showcase__stage {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  [data-device] {
+    grid-area: 1 / 1;
+    transition:
+      opacity 0.6s var(--ease-out),
+      visibility 0.6s;
+  }
+  [data-mode='desktop'] [data-device='mobile'],
+  [data-mode='mobile'] [data-device='desktop'] {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  /* MacBook */
+  .mac {
+    --w: min(78vw, 980px, 128svh);
+    perspective: 2200px;
+    perspective-origin: 50% 5%;
+  }
+  .mac__scene {
+    position: relative;
+    width: var(--w);
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .mac__lid {
+    position: relative;
+    transform-origin: 50% 100%;
+    transform-style: preserve-3d;
+    transform: rotateX(-90deg);
+  }
+  .mac__bezel {
+    position: relative;
+    padding: 2.1% 2.1% 2.6%;
+    border-radius: calc(var(--w) * 0.03) calc(var(--w) * 0.03) calc(var(--w) * 0.012) calc(var(--w) * 0.012);
+    background: #0b0b0c;
+    box-shadow:
+      inset 0 0 0 1.5px #3a3b3e,
+      inset 0 0 0 3px #0b0b0c;
+    backface-visibility: hidden;
+  }
+  .mac__lid-back {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border-radius: calc(var(--w) * 0.03) calc(var(--w) * 0.03) calc(var(--w) * 0.012) calc(var(--w) * 0.012);
+    background:
+      radial-gradient(60% 50% at 50% 45%, #c9cbcf, transparent 70%),
+      linear-gradient(180deg, #b7b9bd, #8f9296);
+    transform: rotateY(180deg);
+    backface-visibility: hidden;
+  }
+  .mac__notch {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 3;
+    width: 11%;
+    height: 3.4%;
+    translate: -50% 0;
+    border-radius: 0 0 8px 8px;
+    background: #0b0b0c;
+  }
+  .mac__screen {
+    position: relative;
+    aspect-ratio: 1512 / 982;
+    overflow: hidden;
+    border-radius: 6px 6px 2px 2px;
+    background: #000;
+  }
+  .mac__glare {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    background: linear-gradient(115deg, rgb(255 255 255 / 0.07) 0%, transparent 38%);
+  }
+  .mac__off {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: #050506;
+  }
+  .mac__deck {
+    position: absolute;
+    left: -6%;
+    right: -6%;
+    top: 100%;
+    height: calc(var(--w) * 0.72);
+    border-radius: 0 0 calc(var(--w) * 0.04) calc(var(--w) * 0.04);
+    background: linear-gradient(180deg, #a9acb1, #c4c6ca 40%, #b4b7bb);
+    transform-origin: 50% 0;
+    transform: rotateX(90deg);
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 5%;
+    padding-top: 4%;
+  }
+  .mac__keys {
+    width: 84%;
+    aspect-ratio: 3.3;
+    border-radius: 8px;
+    background:
+      repeating-linear-gradient(90deg, #b6b9bd 0 0.45%, transparent 0.45% 6.66%),
+      repeating-linear-gradient(180deg, #b6b9bd 0 2.6%, transparent 2.6% 16.66%),
+      linear-gradient(180deg, #1f2022, #161719);
+    box-shadow: inset 0 0 0 3px #b6b9bd;
+  }
+  .mac__pad {
+    width: 40%;
+    aspect-ratio: 1.6;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #b9bcc0, #aeb1b5);
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+  }
+  .mac__front {
+    position: absolute;
+    left: -6%;
+    right: -6%;
+    top: 100%;
+    height: calc(var(--w) * 0.022);
+    border-radius: 0 0 calc(var(--w) * 0.03) calc(var(--w) * 0.03) / 0 0 100% 100%;
+    background: linear-gradient(180deg, #d3d5d8, #8c8f93);
+    transform: translateZ(calc(var(--w) * 0.72));
+    display: grid;
+    justify-items: center;
+  }
+  .mac__front span {
+    width: 14%;
+    height: 45%;
+    border-radius: 0 0 10px 10px;
+    background: linear-gradient(180deg, #8f9296, #b4b7bb);
+  }
+
+  /* Virtuálna obrazovka: kreslí sa v skutočnej veľkosti a zmenší sa */
+  [data-vscreen] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+    transform: scale(var(--s, 0.5));
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+    letter-spacing: 0;
+    color: #fff;
+  }
+  .os {
+    width: 1512px;
+    height: var(--vh, 982px);
+  }
+  .os__wall {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(70% 80% at 15% 100%, #ff007f 0%, transparent 60%),
+      radial-gradient(60% 70% at 90% 10%, #6a00ff 0%, transparent 65%),
+      radial-gradient(50% 60% at 70% 90%, #ff6a3d 0%, transparent 60%),
+      #1b0a26;
+  }
+  .os__menubar {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 0 18px 0 22px;
+    font-size: 15px;
+    background: rgb(20 10 30 / 0.35);
+    backdrop-filter: blur(20px);
+    z-index: 2;
+  }
+  .os__menubar b {
+    font-weight: 700;
+  }
+  .os__logo {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+  }
+  .os__spacer {
+    flex: 1;
+  }
+  .os__ico,
+  .ios__icons svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+  }
+  .os__battery {
+    position: relative;
+    width: 26px;
+    height: 13px;
+    border: 1.5px solid currentColor;
+    border-radius: 4px;
+    opacity: 0.95;
+  }
+  .os__battery::after {
+    content: '';
+    position: absolute;
+    right: -4px;
+    top: 3px;
+    width: 2px;
+    height: 5px;
+    border-radius: 0 2px 2px 0;
+    background: currentColor;
+  }
+  .os__battery i {
+    position: absolute;
+    inset: 1.5px;
+    right: 6px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+
+  .os__window {
+    position: absolute;
+    top: 58px;
+    left: 64px;
+    right: 64px;
+    bottom: 112px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 0.25),
+      0 40px 90px rgb(0 0 0 / 0.55);
+    z-index: 1;
+  }
+  .os__toolbar {
+    flex: none;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 0 18px;
+    background: #f2f2f4;
+    border-bottom: 1px solid #dcdce0;
+    color: #6b6b70;
+  }
+  .os__lights {
+    display: flex;
+    gap: 9px;
+  }
+  .os__light {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.2);
+  }
+  .os__light--red {
+    background: #ff5f57;
+  }
+  .os__light--yellow {
+    background: #febc2e;
+  }
+  .os__light--green {
+    background: #28c840;
+    cursor: pointer;
+  }
+  .os__light--green:hover,
+  .os__light--green:focus-visible {
+    outline: 3px solid rgb(40 200 64 / 0.35);
+  }
+  .os__nav {
+    display: flex;
+    gap: 14px;
+  }
+  .os__nav svg,
+  .os__tools svg,
+  .os__address svg,
+  .ios__address svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .os__address {
+    flex: 1;
+    max-width: 560px;
+    margin-inline: auto;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 9px;
+    background: #e3e3e7;
+    font-size: 15px;
+    color: #1d1d1f;
+  }
+  .os__address svg {
+    width: 14px;
+    height: 14px;
+    color: #6b6b70;
+  }
+  .os__tools {
+    display: flex;
+    gap: 16px;
+  }
+  .os__tools button,
+  .os__tools a {
+    color: inherit;
+    display: grid;
+  }
+  .os__tools :is(button, a):hover {
+    color: #1d1d1f;
+  }
+
+  .os__view,
+  .ios__view {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    background: #fff;
+  }
+  [data-view] iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    pointer-events: none;
+  }
+  .os__snap {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+  .os__snap img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .is-live [data-view] iframe {
+    pointer-events: auto;
+  }
+  .is-live .os__snap {
+    overflow-y: auto;
+  }
+
+  /* Aktivácia interakcie */
+  .showcase__activate {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: end center;
+    padding-bottom: 7%;
+    cursor: pointer;
+    background: linear-gradient(180deg, transparent 55%, rgb(0 0 0 / 0.28));
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s var(--ease-out);
+  }
+  .is-ready .showcase__activate {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .is-live .showcase__activate {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .showcase__activate-pill {
+    padding: 16px 30px;
+    border-radius: 999px;
+    background: #ff007f;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 600;
+    box-shadow: 0 14px 40px rgb(255 0 127 / 0.45);
+    transition: scale 0.4s var(--ease-out);
+  }
+  .showcase__activate:hover .showcase__activate-pill,
+  .showcase__activate:focus-visible .showcase__activate-pill {
+    scale: 1.06;
+  }
+  .showcase__activate:focus-visible .showcase__activate-pill {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+
+  .os__dock {
+    position: absolute;
+    left: 50%;
+    bottom: 12px;
+    translate: -50% 0;
+    display: flex;
+    gap: 10px;
+    padding: 9px 11px;
+    border-radius: 24px;
+    background: rgb(255 255 255 / 0.2);
+    border: 1px solid rgb(255 255 255 / 0.3);
+    backdrop-filter: blur(24px);
+    z-index: 2;
+  }
+  .os__app {
+    position: relative;
+    width: 66px;
+    height: 66px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: var(--bg);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 6px 14px rgb(0 0 0 / 0.25);
+  }
+  .os__app svg {
+    width: 36px;
+    height: 36px;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .os__app.is-active::after {
+    content: '';
+    position: absolute;
+    bottom: -7px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.85);
+  }
+
+  /* Celá obrazovka */
+  .mac__screen:fullscreen {
+    aspect-ratio: auto;
+    border-radius: 0;
+  }
+  .mac__screen:fullscreen .os {
+    transform: none;
+    width: 100vw;
+    height: 100vh;
+  }
+  .mac__screen:fullscreen :is(.mac__glare, .mac__off) {
+    display: none;
+  }
+  .mac__screen:fullscreen .os__window {
+    top: 46px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 0;
+  }
+  .mac__screen:fullscreen .os__dock {
+    display: none;
+  }
+
+  /* iPhone */
+  .phone {
+    --pw: min(300px, 70vw, 36svh);
+    perspective: 1600px;
+  }
+  .phone__body {
+    position: relative;
+    width: var(--pw);
+    aspect-ratio: 393 / 852;
+    padding: calc(var(--pw) * 0.035);
+    border-radius: calc(var(--pw) * 0.17);
+    background: linear-gradient(135deg, #d9d6d1, #8e8a85 40%, #c9c5bf 70%, #7b7873);
+    box-shadow:
+      inset 0 0 0 2px rgb(255 255 255 / 0.4),
+      0 40px 80px rgb(0 0 0 / 0.45);
+    will-change: transform;
+  }
+  .phone__body::before {
+    content: '';
+    position: absolute;
+    inset: calc(var(--pw) * 0.012);
+    border-radius: calc(var(--pw) * 0.155);
+    background: #050506;
+  }
+  .phone__screen {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    border-radius: calc(var(--pw) * 0.13);
+    background: #000;
+  }
+  .phone__btn {
+    position: absolute;
+    width: 4px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #77736e, #bdb9b3);
+  }
+  .phone__btn--action {
+    left: -3px;
+    top: 17%;
+    height: 5%;
+  }
+  .phone__btn--up {
+    left: -3px;
+    top: 25%;
+    height: 8%;
+  }
+  .phone__btn--down {
+    left: -3px;
+    top: 35%;
+    height: 8%;
+  }
+  .phone__btn--power {
+    right: -3px;
+    top: 28%;
+    height: 12%;
+  }
+  .ios {
+    width: 393px;
+    height: var(--vh, 852px);
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    color: #000;
+  }
+  .ios__status {
+    flex: none;
+    position: relative;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 30px 0 44px;
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .ios__island {
+    position: absolute;
+    left: 50%;
+    top: 11px;
+    width: 124px;
+    height: 36px;
+    translate: -50% 0;
+    border-radius: 20px;
+    background: #000;
+  }
+  .ios__icons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ios__icons svg {
+    width: 18px;
+    height: 18px;
+  }
+  .ios__bar {
+    flex: none;
+    height: 90px;
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 18px;
+    padding-top: 10px;
+    background: #f2f2f4;
+    border-top: 1px solid #dcdce0;
+  }
+  .ios__address {
+    width: 360px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 16px;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 2px 10px rgb(0 0 0 / 0.08);
+    font-size: 16px;
+    color: #1d1d1f;
+  }
+  .ios__address span {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .ios__address b {
+    flex: 1;
+    text-align: center;
+    font-weight: 500;
+  }
+  .ios__address svg {
+    color: #6b6b70;
+  }
+  .ios__home {
+    width: 134px;
+    height: 5px;
+    border-radius: 3px;
+    background: #000;
+  }
+  .phone .showcase__activate-pill {
+    font-size: 17px;
+    padding: 13px 22px;
+  }
+
+  @media (max-width: 900px) {
+    .mac {
+      --w: 88vw;
+    }
+    .showcase__head {
+      padding-left: 5px;
+    }
+    .showcase__head .label {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mac__lid {
+      transform: none;
+    }
+    .mac__off {
+      display: none;
+    }
+  }
+</style>

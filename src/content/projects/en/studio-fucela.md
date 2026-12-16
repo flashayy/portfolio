@@ -10,6 +10,10 @@ cover: ../../../assets/projects/studio-fucela/mockup-iphone.jpg
 coverAlt: Štúdio Fúčela website on an iPhone, homepage with the headline Less unnecessary work. A better functioning company.
 accent: secondary
 url: https://studiofucela.sk
+embed: false
+screens:
+  desktop: /screens/studio-fucela-desktop.jpg
+  mobile: /screens/studio-fucela-mobile.jpg
 order: 2
 ---
 

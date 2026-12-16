@@ -10,6 +10,10 @@ cover: ../../../assets/projects/studio-fucela/mockup-iphone.jpg
 coverAlt: Web Štúdio Fúčela na iPhone, úvodná stránka s nadpisom Menej zbytočnej práce. Lepšie fungujúca firma.
 accent: secondary
 url: https://studiofucela.sk
+embed: false
+screens:
+  desktop: /screens/studio-fucela-desktop.jpg
+  mobile: /screens/studio-fucela-mobile.jpg
 order: 2
 ---
 

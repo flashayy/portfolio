@@ -3,6 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Glow from '../components/Glow.astro';
+import DeviceShowcase from '../components/DeviceShowcase.astro';
 import { t } from '../data/content';
 import { getProjects, type Project } from '../data/projects';
 import { paths, otherLang, type Lang } from '../i18n/utils';
@@ -82,6 +83,8 @@ const meta = [
         />
       </div>
     </div>
+
+    {d.url && <DeviceShowcase lang={lang} url={d.url} title={d.title} embed={d.embed} screens={d.screens} />}
 
     <div class="project__zone">
       <Glow variant="body" />
