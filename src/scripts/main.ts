@@ -538,6 +538,7 @@ function prepareIntro() {
 /* Animácie pri scrolle */
 
 function setupScrollAnimations() {
+  flowBackground();
   heroScroll();
   parallax();
   splitLines();
@@ -581,6 +582,21 @@ function heroScroll() {
     if (bottom) tl.to(bottom, { yPercent: -20, autoAlpha: 0 }, 0);
     tl.to(blobs, { yPercent: -30 }, 0);
   });
+}
+
+/** Grain gradient na pozadí sa prelieva podľa pozície scrollu */
+function flowBackground() {
+  const el = qs('[data-flow]');
+  if (!el) return;
+  const [b1, b2, b3] = qsa('.flow__blob', el);
+  gsap
+    .timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: 1.2 },
+    })
+    .to(b1, { xPercent: -75, yPercent: 115, scale: 1.25 }, 0)
+    .to(b2, { xPercent: 85, yPercent: -105, scale: 0.85 }, 0)
+    .to(b3, { xPercent: -70, yPercent: -45, scale: 1.4 }, 0);
 }
 
 /** Parallax pre [data-parallax] */

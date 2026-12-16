@@ -90,6 +90,12 @@ const ogAlt = imageAlt ?? `${fullName}, ${c.meta.title}`;
       <Logo class="curtain__logo" />
     </div>
     <Cursor />
+    <div class="flow" aria-hidden="true" data-flow>
+      <span class="flow__blob flow__blob--1"></span>
+      <span class="flow__blob flow__blob--2"></span>
+      <span class="flow__blob flow__blob--3"></span>
+      <span class="flow__grain"></span>
+    </div>
     <div class="grain" aria-hidden="true"></div>
 
     <Header lang={lang} alternate={alternate} isHome={isHome} />

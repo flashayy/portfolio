@@ -100,6 +100,11 @@
   --glow-second: none;
   --glow-opacity: 0;
   --glow-blend: normal;
+  --flow-1: #ff007f;
+  --flow-2: #7a0040;
+  --flow-3: #ff5fae;
+  --flow-opacity: 0.42;
+  --flow-grain: 0.24;
 
   /* Tretia karta služieb */
   --gradient: #f5f5f5;
@@ -116,6 +121,12 @@
   --gradient: #1a1a1a;
   --gradient-base: #1a1a1a;
   --on-gradient: #f5f5f5;
+  --flow-1: #ff4da6;
+  --flow-2: #ffb3d6;
+  --flow-3: #ff007f;
+  --flow-opacity: 0.3;
+  --flow-blend: multiply;
+  --flow-grain: 0.16;
 }
 /* Bez žiar na pozadí */
 [data-palette='magenta'] .hero__glow,
