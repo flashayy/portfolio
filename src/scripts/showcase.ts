@@ -151,10 +151,9 @@ export function setupShowcase(reduceMotion: boolean) {
   const tl = gsap.timeline({
     defaults: { ease: 'none' },
     scrollTrigger: {
-      trigger: stage,
+      trigger: section,
       start: 'top top',
-      end: () => `+=${innerHeight * 2.2}`,
-      pin: true,
+      end: 'bottom bottom',
       scrub: 1,
       invalidateOnRefresh: true,
       onRefresh: placeOrigin,

@@ -172,6 +172,16 @@ const dock = [
     position: relative;
     margin-top: clamp(4rem, 9vw, 8rem);
   }
+  /* Scéna sa pripne cez sticky, bez presúvania v DOM (iframe sa tak nenačíta znova) */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .showcase {
+      height: 320svh;
+    }
+    :global(.js) .showcase__stage {
+      position: sticky;
+      top: 0;
+    }
+  }
   .showcase__head {
     position: absolute;
     left: 50%;
