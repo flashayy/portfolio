@@ -121,6 +121,13 @@ const c = t(lang);
     line-height: 1.02;
     letter-spacing: -0.02em;
   }
+  /* Akcent sedí na žiare, preto svetlejší (tmavý režim) a tmavší (svetlý režim) */
+  .hero__role .accent {
+    color: #ffb8da;
+  }
+  :global([data-theme='light']) .hero__role .accent {
+    color: #8f0047;
+  }
   .hero__tagline {
     grid-column: 5 / span 4;
     max-width: 38ch;

@@ -129,8 +129,7 @@
   --flow-2: #ff4fa3;
   --flow-3: #ff9ccb;
   --flow-4: #ffdcec;
-  --flow-opacity: 0.75;
-  --flow-blend: multiply;
+  --flow-opacity: 1;
   --flow-grain: 0.8;
   --flow-opacity-content: 0.55;
 }

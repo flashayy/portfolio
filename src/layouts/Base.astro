@@ -32,6 +32,7 @@ const themeColor = { orange: '#000000', violet: '#000000', magenta: '#1A1A1A' };
 const altUrl = new URL(alternate, Astro.site);
 const ogImage = new URL(image ?? `/og-${lang}.png`, Astro.site);
 const ogAlt = imageAlt ?? `${fullName}, ${c.meta.title}`;
+import FlowGradient from '../components/react/FlowGradient';
 ---
 
 <!doctype html>
@@ -94,10 +95,7 @@ const ogAlt = imageAlt ?? `${fullName}, ${c.meta.title}`;
       <div class="flow__bloom" data-flow-bloom>
         <div class="flow__layer" data-flow-vel>
           <div class="flow__layer flow__rise" data-flow-rise>
-            <span class="flow__swell">
-              <span class="flow__light"></span>
-              <span class="flow__grain"></span>
-            </span>
+            <div class="flow__swell"><FlowGradient client:only="react" /></div>
           </div>
         </div>
       </div>
