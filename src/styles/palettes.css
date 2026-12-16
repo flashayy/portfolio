@@ -100,11 +100,13 @@
   --glow-second: none;
   --glow-opacity: 0;
   --glow-blend: normal;
-  --flow-1: #ff7ab8;
-  --flow-2: #ff007f;
-  --flow-3: #5c0030;
-  --flow-opacity: 0.8;
-  --flow-grain: 0.55;
+  /* žiara: tmavý režim */
+  --flow-1: #ff8cc4;
+  --flow-2: #ff1f8e;
+  --flow-3: #a8005a;
+  --flow-4: #33001b;
+  --flow-opacity: 0.95;
+  --flow-grain: 1;
 
   /* Tretia karta služieb */
   --gradient: #f5f5f5;
@@ -121,12 +123,14 @@
   --gradient: #1a1a1a;
   --gradient-base: #1a1a1a;
   --on-gradient: #f5f5f5;
-  --flow-1: #ff4da6;
-  --flow-2: #ff8fc4;
-  --flow-3: #ffd1e6;
-  --flow-opacity: 0.55;
+  /* žiara: svetlý režim */
+  --flow-1: #ff007f;
+  --flow-2: #ff4fa3;
+  --flow-3: #ff9ccb;
+  --flow-4: #ffdcec;
+  --flow-opacity: 0.75;
   --flow-blend: multiply;
-  --flow-grain: 0.35;
+  --flow-grain: 0.8;
 }
 /* Bez žiar na pozadí */
 [data-palette='magenta'] .hero__glow,

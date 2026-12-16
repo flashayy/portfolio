@@ -45,7 +45,7 @@ export async function boot() {
   await document.fonts.ready;
 
   if (reduceMotion) {
-    gsap.set('[data-reveal], [data-intro], [data-hero-row], [data-intro-title]', { autoAlpha: 1 });
+    gsap.set('[data-reveal], [data-intro], [data-hero-row], [data-intro-title], [data-flow-rise]', { autoAlpha: 1 });
     qs('[data-preloader]')?.remove();
     finishTransitionInstantly();
     scrollToHash(true);
@@ -533,6 +533,16 @@ function prepareIntro() {
 
   const items = qsa('[data-intro]');
   if (items.length) intro.from(items, { y: 24, autoAlpha: 0, duration: 1.2, stagger: 0.07 }, 0.4);
+
+  // Žiara sa zrodí zospodu spolu s nadpisom
+  const rise = qs('[data-flow-rise]');
+  if (rise)
+    intro.fromTo(
+      rise,
+      { yPercent: 55, scale: 0.3, opacity: 0 },
+      { yPercent: 0, scale: 1, opacity: 1, duration: 2.4, ease: 'expo.out' },
+      0.05,
+    );
 }
 
 /* Animácie pri scrolle */
@@ -584,23 +594,31 @@ function heroScroll() {
   });
 }
 
-/** Žiara na pozadí pri scrolle stúpa a mení veľkosť, pri rýchlom scrolle sa rozžiari */
+/** Žiara na pozadí: pri scrolle stúpa a rastie, pri rýchlom scrolle sa natiahne a rozžiari */
 function flowBackground() {
   const bloom = qs('[data-flow-bloom]');
-  if (!bloom) return;
+  const vel = qs('[data-flow-vel]');
+  if (!bloom || !vel) return;
   gsap.fromTo(
     bloom,
     { yPercent: 0, scale: 1 },
     {
-      yPercent: -22,
-      scale: 1.18,
+      yPercent: -58,
+      scale: 1.75,
       ease: 'none',
-      scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: 1.5 },
+      scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: 1.2 },
     },
   );
-  const glow = gsap.quickTo(bloom, 'opacity', { duration: 0.8, ease: 'power2.out' });
-  gsap.set(bloom, { opacity: 0.85 });
-  lenis?.on('scroll', ({ velocity }: { velocity: number }) => glow(gsap.utils.clamp(0.85, 1, 0.85 + Math.abs(velocity) * 0.02)));
+  const sy = gsap.quickTo(vel, 'scaleY', { duration: 0.7, ease: 'power3.out' });
+  const sx = gsap.quickTo(vel, 'scaleX', { duration: 0.7, ease: 'power3.out' });
+  const op = gsap.quickTo(vel, 'opacity', { duration: 0.7, ease: 'power3.out' });
+  gsap.set(vel, { opacity: 0.8 });
+  lenis?.on('scroll', ({ velocity }: { velocity: number }) => {
+    const v = gsap.utils.clamp(0, 1, Math.abs(velocity) / 35);
+    sy(1 + v * 0.45);
+    sx(1 - v * 0.1);
+    op(0.8 + v * 0.2);
+  });
 }
 
 /** Parallax pre [data-parallax] */

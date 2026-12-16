@@ -92,7 +92,11 @@ const ogAlt = imageAlt ?? `${fullName}, ${c.meta.title}`;
     <Cursor />
     <div class="flow" aria-hidden="true" data-flow>
       <div class="flow__bloom" data-flow-bloom>
-        <span class="flow__breath"><span class="flow__grain"></span></span>
+        <div class="flow__layer" data-flow-vel>
+          <div class="flow__layer flow__rise" data-flow-rise>
+            <span class="flow__breath"><span class="flow__grain"></span></span>
+          </div>
+        </div>
       </div>
     </div>
     <div class="grain" aria-hidden="true"></div>
