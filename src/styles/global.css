@@ -293,51 +293,63 @@ ul {
   margin: -0.16em -0.06em -0.06em;
 }
 
-/* Grain gradient na pozadí, pohyb riadi scroll */
+/* Grain gradient: žiara zospodu, dýcha a reaguje na scroll */
 .flow {
   position: fixed;
   inset: 0;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  opacity: var(--flow-opacity, 0.5);
+  opacity: var(--flow-opacity, 0.9);
   mix-blend-mode: var(--flow-blend, normal);
 }
-.flow__blob {
+.flow__bloom {
   position: absolute;
-  border-radius: 50%;
-  -webkit-mask-image: radial-gradient(closest-side, #000 0%, rgb(0 0 0 / 0.55) 45%, transparent 100%);
-  mask-image: radial-gradient(closest-side, #000 0%, rgb(0 0 0 / 0.55) 45%, transparent 100%);
+  left: 50%;
+  bottom: -70vh;
+  width: max(150vw, 1100px);
+  height: 120vh;
+  translate: -50% 0;
   will-change: transform;
 }
-.flow__blob--1 {
-  width: 70vmax;
-  height: 70vmax;
-  right: -22vmax;
-  top: -26vmax;
-  background: var(--flow-1, var(--brand));
+.flow__breath {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    var(--flow-1) 0%,
+    var(--flow-2) 30%,
+    var(--flow-3) 58%,
+    transparent 100%
+  );
+  animation: breathe 5s ease-in-out infinite alternate;
+  will-change: transform, opacity;
 }
-.flow__blob--2 {
-  width: 62vmax;
-  height: 62vmax;
-  left: -26vmax;
-  bottom: -30vmax;
-  background: var(--flow-2, var(--brand-deep));
-}
-.flow__blob--3 {
-  width: 44vmax;
-  height: 44vmax;
-  left: 30vw;
-  top: 40vh;
-  background: var(--flow-3, var(--accent-fg));
-  opacity: 0.7;
+@keyframes breathe {
+  from {
+    transform: scale(0.94);
+    opacity: 0.78;
+  }
+  to {
+    transform: scale(1.06);
+    opacity: 1;
+  }
 }
 .flow__grain {
   position: absolute;
   inset: 0;
-  opacity: var(--flow-grain, 0.22);
+  border-radius: 50%;
+  opacity: var(--flow-grain, 0.5);
   mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  -webkit-mask-image: radial-gradient(closest-side, #000 0%, #000 45%, transparent 85%);
+  mask-image: radial-gradient(closest-side, #000 0%, #000 45%, transparent 85%);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow__breath {
+    animation: none;
+  }
 }
 
 /* Zrnitý šum */

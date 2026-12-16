@@ -584,19 +584,23 @@ function heroScroll() {
   });
 }
 
-/** Grain gradient na pozadí sa prelieva podľa pozície scrollu */
+/** Žiara na pozadí pri scrolle stúpa a mení veľkosť, pri rýchlom scrolle sa rozžiari */
 function flowBackground() {
-  const el = qs('[data-flow]');
-  if (!el) return;
-  const [b1, b2, b3] = qsa('.flow__blob', el);
-  gsap
-    .timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: 1.2 },
-    })
-    .to(b1, { xPercent: -75, yPercent: 115, scale: 1.25 }, 0)
-    .to(b2, { xPercent: 85, yPercent: -105, scale: 0.85 }, 0)
-    .to(b3, { xPercent: -70, yPercent: -45, scale: 1.4 }, 0);
+  const bloom = qs('[data-flow-bloom]');
+  if (!bloom) return;
+  gsap.fromTo(
+    bloom,
+    { yPercent: 0, scale: 1 },
+    {
+      yPercent: -22,
+      scale: 1.18,
+      ease: 'none',
+      scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: 1.5 },
+    },
+  );
+  const glow = gsap.quickTo(bloom, 'opacity', { duration: 0.8, ease: 'power2.out' });
+  gsap.set(bloom, { opacity: 0.85 });
+  lenis?.on('scroll', ({ velocity }: { velocity: number }) => glow(gsap.utils.clamp(0.85, 1, 0.85 + Math.abs(velocity) * 0.02)));
 }
 
 /** Parallax pre [data-parallax] */
