@@ -331,6 +331,11 @@ ul {
   animation: swell 7s ease-in-out infinite alternate;
   will-change: transform, opacity;
 }
+@media (max-width: 900px) {
+  .flow__bloom {
+    width: 170vw;
+  }
+}
 @keyframes swell {
   0% {
     transform: scale(0.97, 0.8);

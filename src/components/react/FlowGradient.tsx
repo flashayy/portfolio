@@ -15,6 +15,8 @@ const readTheme = (): Theme => (document.documentElement.dataset.theme === 'ligh
 export default function FlowGradient() {
   const [theme, setTheme] = useState<Theme>(readTheme);
   const [fine] = useState(() => matchMedia('(hover: hover) and (pointer: fine)').matches);
+  // Na mobile jemnejšie zrno a vyššie rozlíšenie, aby zrnká neboli hranaté
+  const [small] = useState(() => matchMedia('(max-width: 900px)').matches);
 
   useEffect(() => {
     const observer = new MutationObserver(() => setTheme(readTheme()));
@@ -32,8 +34,8 @@ export default function FlowGradient() {
       scale={1.15}
       softness={1}
       silk={0.75}
-      grainAmount={theme === 'dark' ? 0.2 : 0.14}
-      grainSize={2.2}
+      grainAmount={small ? (theme === 'dark' ? 0.09 : 0.06) : theme === 'dark' ? 0.2 : 0.14}
+      grainSize={small ? 1 : 2.2}
       grainAnimated
       contrast={1.05}
       saturation={1.1}
@@ -41,7 +43,7 @@ export default function FlowGradient() {
       stir={0.8}
       clickSwirl={false}
       intro={false}
-      dpr={1}
+      dpr={small ? Math.min(window.devicePixelRatio || 1, 2) : 1}
     />
   );
 }
