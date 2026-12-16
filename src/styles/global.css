@@ -293,7 +293,7 @@ ul {
   margin: -0.16em -0.06em -0.06em;
 }
 
-/* Grain gradient: žiara zospodu, dýcha a reaguje na scroll */
+/* Grain gradient: svetlo napúčajúce zo spodného okraja, ťažké zrno */
 .flow {
   position: fixed;
   inset: 0;
@@ -306,98 +306,73 @@ ul {
 .flow__bloom {
   position: absolute;
   left: 50%;
-  bottom: -66vh;
-  width: max(150vw, 1100px);
-  height: 120vh;
+  bottom: 0;
+  width: max(130vw, 1000px);
+  height: 78vh;
   translate: -50% 0;
+  transform-origin: 50% 100%;
   will-change: transform;
 }
 .flow__layer {
   position: absolute;
   inset: 0;
-  transform-origin: 50% 75%;
+  transform-origin: 50% 100%;
 }
 .js .flow__rise {
   opacity: 0;
 }
-.flow__breath {
+.flow__swell {
   position: absolute;
   inset: 0;
-  border-radius: 50%;
-  background: radial-gradient(
-    closest-side,
-    var(--flow-1) 0%,
-    var(--flow-2) 24%,
-    var(--flow-3) 50%,
-    var(--flow-4, transparent) 76%,
-    transparent 100%
-  );
-  animation: breathe 10s ease-in-out infinite;
+  transform-origin: 50% 100%;
+  animation: swell 7s ease-in-out infinite alternate;
   will-change: transform, opacity;
 }
-/* Nesymetrické dýchanie a jemné pohupovanie */
-@keyframes breathe {
-  0%,
+/* Svetlo sa pomaly dvíha a klesá */
+@keyframes swell {
+  0% {
+    transform: scale(0.97, 0.74);
+    opacity: 0.78;
+  }
+  55% {
+    transform: scale(1.02, 0.96);
+    opacity: 0.95;
+  }
   100% {
-    transform: translateX(0) scale(0.95, 0.93);
-    opacity: 0.8;
-  }
-  25% {
-    transform: translateX(-1.5%) scale(1.04, 0.99);
-    opacity: 0.92;
-  }
-  50% {
-    transform: translateX(1%) scale(0.99, 1.08);
+    transform: scale(1.05, 1.1);
     opacity: 1;
   }
-  75% {
-    transform: translateX(1.5%) scale(1.06, 1.01);
-    opacity: 0.9;
-  }
 }
-/* Vlnky šíriace sa zo stredu žiary */
-.flow__ripple {
+/* Svetlo sa na okrajoch rozpadá do zrna */
+.flow__light {
   position: absolute;
   inset: 0;
-  border-radius: 50%;
   background: radial-gradient(
-    closest-side,
-    transparent 52%,
-    var(--flow-ripple, var(--flow-1)) 58%,
-    transparent 64%
+    50% 100% at 50% 100%,
+    var(--flow-1) 0%,
+    var(--flow-1) 10%,
+    var(--flow-2) 34%,
+    var(--flow-3) 60%,
+    var(--flow-4, transparent) 82%,
+    transparent 100%
   );
-  mix-blend-mode: var(--flow-ripple-blend, screen);
-  opacity: 0;
-  animation: ripple 7.5s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
-}
-.flow__ripple:nth-child(2) {
-  animation-delay: 2.5s;
-}
-.flow__ripple:nth-child(3) {
-  animation-delay: 5s;
-}
-@keyframes ripple {
-  0% {
-    transform: scale(0.3);
-    opacity: 0;
-  }
-  18% {
-    opacity: var(--flow-ripple-opacity, 0.5);
-  }
-  100% {
-    transform: scale(1.25);
-    opacity: 0;
-  }
+  -webkit-mask-image: linear-gradient(#000, #000), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='4' intercept='-1.25'/%3E%3CfeFuncG type='linear' slope='4' intercept='-1.25'/%3E%3CfeFuncB type='linear' slope='4' intercept='-1.25'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask-image: linear-gradient(#000, #000), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='4' intercept='-1.25'/%3E%3CfeFuncG type='linear' slope='4' intercept='-1.25'/%3E%3CfeFuncB type='linear' slope='4' intercept='-1.25'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  mask-mode: alpha, luminance;
+  -webkit-mask-size: 100% 100%, 280px 280px;
+  mask-size: 100% 100%, 280px 280px;
 }
 .flow__grain {
   position: absolute;
   inset: 0;
-  border-radius: 50%;
-  opacity: var(--flow-grain, 0.8);
-  mix-blend-mode: overlay;
-  -webkit-mask-image: radial-gradient(closest-side, #000 0%, #000 55%, transparent 90%);
-  mask-image: radial-gradient(closest-side, #000 0%, #000 55%, transparent 90%);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.3' intercept='-0.65'/%3E%3CfeFuncG type='linear' slope='2.3' intercept='-0.65'/%3E%3CfeFuncB type='linear' slope='2.3' intercept='-0.65'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: var(--flow-grain, 1);
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.8' intercept='-0.9'/%3E%3CfeFuncG type='linear' slope='2.8' intercept='-0.9'/%3E%3CfeFuncB type='linear' slope='2.8' intercept='-0.9'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 300px 300px;
+  -webkit-mask-image: radial-gradient(50% 100% at 50% 100%, #000 0%, #000 30%, transparent 60%);
+  mask-image: radial-gradient(50% 100% at 50% 100%, #000 0%, #000 30%, transparent 60%);
 }
 /* Pod obsahom žiara zjemnie, aby text ostal čitateľný */
 @supports (animation-timeline: scroll()) {
@@ -413,8 +388,7 @@ ul {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .flow__breath,
-  .flow__ripple {
+  .flow__swell {
     animation: none;
   }
 }

@@ -124,6 +124,8 @@ const c = t(lang);
   .hero__tagline {
     grid-column: 5 / span 4;
     max-width: 38ch;
+    /* Sedí nad svetlom, preto sýtejšia než bežný sivý text */
+    color: color-mix(in srgb, var(--fg) 88%, transparent);
   }
   @media (max-width: 900px) {
     .hero__bottom {

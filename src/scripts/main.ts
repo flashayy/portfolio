@@ -536,13 +536,13 @@ function prepareIntro() {
   const items = qsa('[data-intro]');
   if (items.length) intro.from(items, { y: 24, autoAlpha: 0, duration: 1.2, stagger: 0.07 }, 0.4);
 
-  // Žiara sa zrodí zospodu spolu s nadpisom
+  // Svetlo napučí zospodu spolu s nadpisom
   const rise = qs('[data-flow-rise]');
   if (rise)
     intro.fromTo(
       rise,
-      { yPercent: 55, scale: 0.3, opacity: 0 },
-      { yPercent: 0, scale: 1, opacity: 1, duration: 2.4, ease: 'expo.out' },
+      { scaleY: 0, scaleX: 0.55, opacity: 0 },
+      { scaleY: 1, scaleX: 1, opacity: 1, duration: 2.6, ease: 'expo.out' },
       0.05,
     );
 }
@@ -596,17 +596,17 @@ function heroScroll() {
   });
 }
 
-/** Žiara na pozadí: pri scrolle stúpa a rastie, pri rýchlom scrolle sa natiahne a rozžiari */
+/** Žiara na pozadí: pri scrolle napučí vyššie, pri rýchlom scrolle sa vytiahne a rozžiari */
 function flowBackground() {
   const bloom = qs('[data-flow-bloom]');
   const vel = qs('[data-flow-vel]');
   if (!bloom || !vel) return;
   gsap.fromTo(
     bloom,
-    { yPercent: 0, scale: 1 },
+    { scaleY: 1, scaleX: 1 },
     {
-      yPercent: -58,
-      scale: 1.75,
+      scaleY: 1.35,
+      scaleX: 1.12,
       ease: 'none',
       scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: 1.2 },
     },
@@ -614,12 +614,12 @@ function flowBackground() {
   const sy = gsap.quickTo(vel, 'scaleY', { duration: 0.7, ease: 'power3.out' });
   const sx = gsap.quickTo(vel, 'scaleX', { duration: 0.7, ease: 'power3.out' });
   const op = gsap.quickTo(vel, 'opacity', { duration: 0.7, ease: 'power3.out' });
-  gsap.set(vel, { opacity: 0.8 });
+  gsap.set(vel, { opacity: 0.92 });
   lenis?.on('scroll', ({ velocity }: { velocity: number }) => {
     const v = gsap.utils.clamp(0, 1, Math.abs(velocity) / 35);
     sy(1 + v * 0.45);
     sx(1 - v * 0.1);
-    op(0.8 + v * 0.2);
+    op(0.92 + v * 0.08);
   });
 }
 

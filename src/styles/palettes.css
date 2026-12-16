@@ -101,14 +101,12 @@
   --glow-opacity: 0;
   --glow-blend: normal;
   /* žiara: tmavý režim */
-  --flow-1: #ff8cc4;
-  --flow-2: #ff1f8e;
-  --flow-3: #a8005a;
-  --flow-4: #33001b;
+  --flow-1: #ff6fb3;
+  --flow-2: #ff2e96;
+  --flow-3: #c20066;
+  --flow-4: #4a0027;
   --flow-opacity: 0.95;
   --flow-grain: 1;
-  --flow-ripple: #ff9ccc;
-  --flow-ripple-opacity: 0.65;
   --flow-opacity-content: 0.55;
 
   /* Tretia karta služieb */
@@ -134,9 +132,6 @@
   --flow-opacity: 0.75;
   --flow-blend: multiply;
   --flow-grain: 0.8;
-  --flow-ripple: #ff2d95;
-  --flow-ripple-blend: multiply;
-  --flow-ripple-opacity: 0.5;
   --flow-opacity-content: 0.55;
 }
 /* Bez žiar na pozadí */
