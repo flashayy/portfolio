@@ -332,17 +332,61 @@ ul {
     var(--flow-4, transparent) 76%,
     transparent 100%
   );
-  animation: breathe 5s ease-in-out infinite alternate;
+  animation: breathe 10s ease-in-out infinite;
   will-change: transform, opacity;
 }
+/* Nesymetrické dýchanie a jemné pohupovanie */
 @keyframes breathe {
-  from {
-    transform: scale(0.94);
-    opacity: 0.78;
+  0%,
+  100% {
+    transform: translateX(0) scale(0.95, 0.93);
+    opacity: 0.8;
   }
-  to {
-    transform: scale(1.06);
+  25% {
+    transform: translateX(-1.5%) scale(1.04, 0.99);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translateX(1%) scale(0.99, 1.08);
     opacity: 1;
+  }
+  75% {
+    transform: translateX(1.5%) scale(1.06, 1.01);
+    opacity: 0.9;
+  }
+}
+/* Vlnky šíriace sa zo stredu žiary */
+.flow__ripple {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    transparent 52%,
+    var(--flow-ripple, var(--flow-1)) 58%,
+    transparent 64%
+  );
+  mix-blend-mode: var(--flow-ripple-blend, screen);
+  opacity: 0;
+  animation: ripple 7.5s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+}
+.flow__ripple:nth-child(2) {
+  animation-delay: 2.5s;
+}
+.flow__ripple:nth-child(3) {
+  animation-delay: 5s;
+}
+@keyframes ripple {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  18% {
+    opacity: var(--flow-ripple-opacity, 0.5);
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
   }
 }
 .flow__grain {
@@ -355,8 +399,22 @@ ul {
   mask-image: radial-gradient(closest-side, #000 0%, #000 55%, transparent 90%);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.3' intercept='-0.65'/%3E%3CfeFuncG type='linear' slope='2.3' intercept='-0.65'/%3E%3CfeFuncB type='linear' slope='2.3' intercept='-0.65'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
+/* Pod obsahom žiara zjemnie, aby text ostal čitateľný */
+@supports (animation-timeline: scroll()) {
+  .flow {
+    animation: flow-dim linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 90vh;
+  }
+}
+@keyframes flow-dim {
+  to {
+    opacity: var(--flow-opacity-content, 0.55);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .flow__breath {
+  .flow__breath,
+  .flow__ripple {
     animation: none;
   }
 }
