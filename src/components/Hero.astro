@@ -28,6 +28,10 @@ const c = t(lang);
         <span class="accent">{c.hero.role[1]}</span>
       </p>
       <p class="hero__tagline muted" data-intro>{c.hero.tagline}</p>
+      <div class="hero__actions" data-intro>
+        <a href="#work" class="hero__cta mono link">{c.hero.work} <span aria-hidden="true">↓</span></a>
+        <a href="#contact" class="hero__cta mono link">{c.hero.contact} <span aria-hidden="true">→</span></a>
+      </div>
     </div>
   </div>
 </section>
@@ -132,14 +136,28 @@ const c = t(lang);
     max-width: 38ch;
     color: color-mix(in srgb, var(--fg) 88%, transparent);
   }
+  .hero__actions {
+    grid-column: 9 / span 4;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem 2rem;
+  }
+  .hero__cta {
+    color: var(--fg);
+  }
   @media (max-width: 900px) {
     .hero__bottom {
       grid-template-columns: 1fr;
       gap: 1.5rem;
     }
     .hero__role,
-    .hero__tagline {
+    .hero__tagline,
+    .hero__actions {
       grid-column: 1;
+    }
+    .hero__actions {
+      justify-content: flex-start;
     }
     .hero__blob--main {
       width: 130vw;

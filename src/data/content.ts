@@ -19,6 +19,8 @@ const sk = {
     role: ['Web developer', '& grafický dizajnér'],
     tagline:
       'Navrhujem a programujem weby a vizuálne identity, ktoré vyzerajú dobre a fungujú ešte lepšie.',
+    work: 'Pozrieť práce',
+    contact: 'Napísať mi',
   },
   marquee: ['Web development', 'UI/UX dizajn', 'Vizuálna identita', 'Grafický dizajn', 'Motion', 'Frontend'],
   about: {
@@ -162,6 +164,8 @@ const en: Content = {
   hero: {
     role: ['Web developer', '& graphic designer'],
     tagline: 'I design and build websites and visual identities that look good and work even better.',
+    work: 'See my work',
+    contact: 'Get in touch',
   },
   marquee: ['Web development', 'UI/UX design', 'Visual identity', 'Graphic design', 'Motion', 'Frontend'],
   about: {
