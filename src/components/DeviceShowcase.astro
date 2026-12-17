@@ -37,85 +37,71 @@ const dock = [
     </div>
 
     <!-- MacBook -->
-    <div class="mac" data-device="desktop">
-      <div class="mac__scene" data-mac>
-        <div class="mac__deck" aria-hidden="true">
-          <span class="mac__keys"></span>
-          <span class="mac__pad"></span>
+    <div class="mac3d" data-device="desktop">
+      <div class="mac3d__canvas" data-mac3d></div>
+      <div class="mac__screen" data-screen>
+      <div class="os" data-vscreen data-w="1512" data-h="982">
+        <div class="os__wall" aria-hidden="true"></div>
+        <div class="os__menubar" aria-hidden="true">
+          <span class="os__logo"></span>
+          <b>Safari</b>
+          {c.menu.map((m) => <span>{m}</span>)}
+          <span class="os__spacer"></span>
+          <svg viewBox="0 0 24 24" class="os__ico"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01" /></svg>
+          <span class="os__battery"><i></i></span>
+          <span data-clock="desktop"></span>
         </div>
-        <div class="mac__front" aria-hidden="true"><span></span></div>
-        <div class="mac__lid" data-mac-lid>
-          <div class="mac__lid-back" aria-hidden="true"></div>
-          <div class="mac__bezel">
-            <span class="mac__notch" aria-hidden="true"></span>
-            <div class="mac__screen" data-screen>
-              <div class="os" data-vscreen data-w="1512" data-h="982">
-                <div class="os__wall" aria-hidden="true"></div>
-                <div class="os__menubar" aria-hidden="true">
-                  <span class="os__logo"></span>
-                  <b>Safari</b>
-                  {c.menu.map((m) => <span>{m}</span>)}
-                  <span class="os__spacer"></span>
-                  <svg viewBox="0 0 24 24" class="os__ico"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01" /></svg>
-                  <span class="os__battery"><i></i></span>
-                  <span data-clock="desktop"></span>
-                </div>
 
-                <div class="os__window">
-                  <div class="os__toolbar">
-                    <span class="os__lights">
-                      <button type="button" class="os__light os__light--red" data-fs-exit aria-label={c.exit} tabindex="-1"></button>
-                      <span class="os__light os__light--yellow" aria-hidden="true"></span>
-                      <button type="button" class="os__light os__light--green" data-fs aria-label={c.fullscreen}></button>
-                    </span>
-                    <span class="os__nav" aria-hidden="true">
-                      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
-                      <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
-                    </span>
-                    <span class="os__address">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z" /></svg>
-                      {host}
-                    </span>
-                    <span class="os__tools">
-                      <button type="button" data-reload aria-label={c.reload}>
-                        <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" /></svg>
-                      </button>
-                      <a href={url} target="_blank" rel="noopener noreferrer" aria-label={c.open}>
-                        <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" /></svg>
-                      </a>
-                    </span>
-                  </div>
-                  <div class="os__view" data-view>
-                    {
-                      live ? (
-                        <iframe data-src={url} title={`${c.frame}: ${title}`} loading="lazy" tabindex="-1" />
-                      ) : (
-                        <div class="os__snap" data-snap tabindex="-1" role="img" aria-label={`${c.snapshot}: ${title}`}>
-                          <img data-src={screens!.desktop} alt="" />
-                        </div>
-                      )
-                    }
-                    <button type="button" class="showcase__activate" data-activate>
-                      <span class="showcase__activate-pill">{c.activate}</span>
-                    </button>
-                  </div>
+        <div class="os__window">
+          <div class="os__toolbar">
+            <span class="os__lights">
+              <button type="button" class="os__light os__light--red" data-fs-exit aria-label={c.exit} tabindex="-1"></button>
+              <span class="os__light os__light--yellow" aria-hidden="true"></span>
+              <button type="button" class="os__light os__light--green" data-fs aria-label={c.fullscreen}></button>
+            </span>
+            <span class="os__nav" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
+              <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
+            </span>
+            <span class="os__address">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z" /></svg>
+              {host}
+            </span>
+            <span class="os__tools">
+              <button type="button" data-reload aria-label={c.reload}>
+                <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" /></svg>
+              </button>
+              <a href={url} target="_blank" rel="noopener noreferrer" aria-label={c.open}>
+                <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" /></svg>
+              </a>
+            </span>
+          </div>
+          <div class="os__view" data-view>
+            {
+              live ? (
+                <iframe data-src={url} title={`${c.frame}: ${title}`} loading="lazy" tabindex="-1" />
+              ) : (
+                <div class="os__snap" data-snap tabindex="-1" role="img" aria-label={`${c.snapshot}: ${title}`}>
+                  <img data-src={screens!.desktop} alt="" />
                 </div>
-
-                <nav class="os__dock" aria-hidden="true">
-                  {
-                    dock.map((d) => (
-                      <span class:list={['os__app', { 'is-active': d.active }]} style={`--bg:${d.bg}`} title={d.name}>
-                        <svg viewBox="0 0 24 24"><path d={d.glyph} /></svg>
-                      </span>
-                    ))
-                  }
-                </nav>
-              </div>
-              <span class="mac__glare" aria-hidden="true"></span>
-              <span class="mac__off" data-screen-off aria-hidden="true"></span>
-            </div>
+              )
+            }
+            <button type="button" class="showcase__activate" data-activate>
+              <span class="showcase__activate-pill">{c.activate}</span>
+            </button>
           </div>
         </div>
+
+        <nav class="os__dock" aria-hidden="true">
+          {
+            dock.map((d) => (
+              <span class:list={['os__app', { 'is-active': d.active }]} style={`--bg:${d.bg}`} title={d.name}>
+                <svg viewBox="0 0 24 24"><path d={d.glyph} /></svg>
+              </span>
+            ))
+          }
+        </nav>
+      </div>
       </div>
     </div>
 
@@ -165,6 +151,11 @@ const dock = [
       </div>
     </div>
   </div>
+  <p class="showcase__credit mono container">
+    {c.credit}
+    <a href="https://sketchfab.com/3d-models/macbook-pro-proled-xdr-3e67c4dc4c124d94a33489f844584d08" target="_blank" rel="noopener noreferrer">Ranguel</a>,
+    <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+  </p>
 </section>
 
 <style>
@@ -199,6 +190,30 @@ const dock = [
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     box-shadow: 0 12px 40px rgb(0 0 0 / 0.25);
+  }
+
+  /* Uvedenie autora modelu: na spodku sekcie, ukáže sa až na konci */
+  .showcase__credit {
+    position: absolute;
+    right: 5.5rem;
+    bottom: 0;
+    z-index: 3;
+    margin: 0;
+    padding-bottom: clamp(1.4rem, 3.4svh, 2.4rem);
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-align: right;
+  }
+  [data-mode='mobile'] .showcase__credit {
+    display: none;
+  }
+  .showcase__credit a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .showcase__credit a:hover {
+    color: var(--fg);
   }
 
   /* Prepínač zariadení */
@@ -259,69 +274,46 @@ const dock = [
     visibility: hidden;
   }
 
-  /* MacBook */
-  .mac {
-    --w: min(78vw, 980px, 128svh);
-    perspective: 2200px;
-    perspective-origin: 50% 5%;
-  }
-  .mac__scene {
+  /* MacBook (3D model, viď scripts/mac3d.tsx) */
+  .mac3d {
     position: relative;
-    width: var(--w);
-    transform-style: preserve-3d;
-    will-change: transform;
+    width: 100%;
+    height: 100%;
   }
-  .mac__lid {
-    position: relative;
-    transform-origin: 50% 100%;
-    transform-style: preserve-3d;
-    transform: rotateX(-90deg);
-  }
-  .mac__bezel {
-    position: relative;
-    padding: 2.1% 2.1% 2.6%;
-    border-radius: calc(var(--w) * 0.03) calc(var(--w) * 0.03) calc(var(--w) * 0.012) calc(var(--w) * 0.012);
-    background: #0b0b0c;
-    box-shadow:
-      inset 0 0 0 1.5px #3a3b3e,
-      inset 0 0 0 3px #0b0b0c;
-    backface-visibility: hidden;
-  }
-  .mac__lid-back {
+  .mac3d__canvas {
     position: absolute;
     inset: 0;
-    border-radius: inherit;
-    border-radius: calc(var(--w) * 0.03) calc(var(--w) * 0.03) calc(var(--w) * 0.012) calc(var(--w) * 0.012);
-    background:
-      radial-gradient(60% 50% at 50% 45%, #c9cbcf, transparent 70%),
-      linear-gradient(180deg, #b7b9bd, #8f9296);
-    transform: rotateY(180deg);
-    backface-visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.9s var(--ease-out);
   }
-  .mac__notch {
+  .is-3d .mac3d__canvas {
+    opacity: 1;
+  }
+  /* Kým sa displej nepresunie do 3D, je skrytý */
+  .mac3d > .mac__screen {
     position: absolute;
-    top: 0;
-    left: 50%;
-    z-index: 3;
-    width: 11%;
-    height: 3.4%;
-    translate: -50% 0;
-    border-radius: 0 0 8px 8px;
-    background: #0b0b0c;
+    visibility: hidden;
   }
   .mac__screen {
     position: relative;
+    width: 1512px;
     aspect-ratio: 1512 / 982;
     overflow: hidden;
-    border-radius: 6px 6px 2px 2px;
+    border-radius: 10px 10px 4px 4px;
     background: #000;
+    backface-visibility: hidden;
   }
-  .mac__glare {
-    position: absolute;
-    inset: 0;
-    z-index: 4;
-    pointer-events: none;
-    background: linear-gradient(115deg, rgb(255 255 255 / 0.07) 0%, transparent 38%);
+  /* Bez WebGL: displej naplocho */
+  .mac3d__canvas.is-flat {
+    display: grid;
+    place-items: center;
+    opacity: 1;
+  }
+  .is-flat .mac__screen {
+    width: min(92vw, 1100px);
+    border-radius: 14px;
+    box-shadow: 0 40px 90px rgb(0 0 0 / 0.45);
   }
   .mac__off {
     position: absolute;
@@ -329,57 +321,6 @@ const dock = [
     z-index: 5;
     pointer-events: none;
     background: #050506;
-  }
-  .mac__deck {
-    position: absolute;
-    left: -6%;
-    right: -6%;
-    top: 100%;
-    height: calc(var(--w) * 0.72);
-    border-radius: 0 0 calc(var(--w) * 0.04) calc(var(--w) * 0.04);
-    background: linear-gradient(180deg, #a9acb1, #c4c6ca 40%, #b4b7bb);
-    transform-origin: 50% 0;
-    transform: rotateX(90deg);
-    display: grid;
-    justify-items: center;
-    align-content: start;
-    gap: 5%;
-    padding-top: 4%;
-  }
-  .mac__keys {
-    width: 84%;
-    aspect-ratio: 3.3;
-    border-radius: 8px;
-    background:
-      repeating-linear-gradient(90deg, #b6b9bd 0 0.45%, transparent 0.45% 6.66%),
-      repeating-linear-gradient(180deg, #b6b9bd 0 2.6%, transparent 2.6% 16.66%),
-      linear-gradient(180deg, #1f2022, #161719);
-    box-shadow: inset 0 0 0 3px #b6b9bd;
-  }
-  .mac__pad {
-    width: 40%;
-    aspect-ratio: 1.6;
-    border-radius: 10px;
-    background: linear-gradient(180deg, #b9bcc0, #aeb1b5);
-    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
-  }
-  .mac__front {
-    position: absolute;
-    left: -6%;
-    right: -6%;
-    top: 100%;
-    height: calc(var(--w) * 0.022);
-    border-radius: 0 0 calc(var(--w) * 0.03) calc(var(--w) * 0.03) / 0 0 100% 100%;
-    background: linear-gradient(180deg, #d3d5d8, #8c8f93);
-    transform: translateZ(calc(var(--w) * 0.72));
-    display: grid;
-    justify-items: center;
-  }
-  .mac__front span {
-    width: 14%;
-    height: 45%;
-    border-radius: 0 0 10px 10px;
-    background: linear-gradient(180deg, #8f9296, #b4b7bb);
   }
 
   /* Virtuálna obrazovka: kreslí sa v skutočnej veľkosti a zmenší sa */
@@ -689,7 +630,7 @@ const dock = [
     width: 100vw;
     height: 100vh;
   }
-  .mac__screen:fullscreen :is(.mac__glare, .mac__off) {
+  .mac__screen:fullscreen .mac__off {
     display: none;
   }
   .mac__screen:fullscreen .os__window {
@@ -846,9 +787,6 @@ const dock = [
   }
 
   @media (max-width: 900px) {
-    .mac {
-      --w: 88vw;
-    }
     .showcase__head {
       padding-left: 5px;
     }
@@ -858,9 +796,6 @@ const dock = [
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .mac__lid {
-      transform: none;
-    }
     .mac__off {
       display: none;
     }

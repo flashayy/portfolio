@@ -91,6 +91,7 @@ const sk = {
     reload: 'Obnoviť',
     open: 'Otvoriť v novom okne',
     frame: 'Web projektu',
+    credit: '3D model MacBooku:',
     menu: ['Súbor', 'Upraviť', 'Zobraziť', 'História', 'Záložky', 'Okno', 'Pomoc'],
   },
   contact: {
@@ -234,6 +235,7 @@ const en: Content = {
     reload: 'Reload',
     open: 'Open in a new window',
     frame: 'Project website',
+    credit: 'MacBook 3D model:',
     menu: ['File', 'Edit', 'View', 'History', 'Bookmarks', 'Window', 'Help'],
   },
   contact: {

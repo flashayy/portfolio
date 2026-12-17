@@ -12,9 +12,8 @@ export function setupShowcase(reduceMotion: boolean) {
 
   const stage = $('[data-showcase-stage]');
   const head = $('[data-showcase-head]');
-  const mac = $('[data-mac]');
-  const lid = $('[data-mac-lid]');
-  const macScreen = $('[data-screen]', mac);
+  const macHost = $('[data-mac3d]');
+  const macScreen = $('[data-device="desktop"] [data-screen]');
   const phone = $('[data-phone]');
   const lang = document.documentElement.lang || 'sk';
 
@@ -55,10 +54,40 @@ export function setupShowcase(reduceMotion: boolean) {
   // Obsah sa načíta až blízko sekcie, iba pre zobrazené zariadenie
   let near = false;
   let mode: Mode = matchMedia('(max-width: 900px)').matches ? 'mobile' : 'desktop';
-  const load = (m: Mode) =>
-    $$<HTMLIFrameElement | HTMLImageElement>(`[data-device="${m}"] [data-src]`).forEach((el) => {
+  let tl: gsap.core.Timeline | null = null;
+  // Desktop web sa načíta až keď je displej v 3D (presun iframu by ho načítal znova)
+  let macReady = false;
+  let mac3d = false;
+  const load = (m: Mode) => {
+    if (m === 'desktop') {
+      mount3D();
+      if (!macReady) return;
+    }
+    const root = m === 'desktop' ? macScreen : $(`[data-device="${m}"]`);
+    $$<HTMLIFrameElement | HTMLImageElement>('[data-src]', root).forEach((el) => {
       if (!el.getAttribute('src')) el.setAttribute('src', el.dataset.src!);
     });
+  };
+  // 3D MacBook (three.js) sa stiahne až pri prvom zobrazení desktopu
+  const mount3D = () => {
+    if (mac3d) return;
+    mac3d = true;
+    import('./mac3d').then(({ mountMac3D }) =>
+      mountMac3D({
+        host: macHost,
+        screen: macScreen,
+        section,
+        reduceMotion,
+        progress: () => tl?.progress() ?? 0,
+        onReady: () => {
+          macReady = true;
+          section.classList.add('is-3d');
+          requestAnimationFrame(() => screens.forEach(fit));
+          load('desktop');
+        },
+      }),
+    );
+  };
 
   // Interakcia so stránkou až po kliknutí, aby scroll ostal stránke
   const targets = $$('[data-view] iframe, [data-snap]');
@@ -126,29 +155,11 @@ export function setupShowcase(reduceMotion: boolean) {
     return;
   }
 
-  // Otvorenie pri scrolle
+  // Otvorenie pri scrolle (MacBook číta priebeh v mac3d.tsx)
   const room = () => stage.clientHeight - 2 * (head.offsetHeight + 28);
-  const screenCenter = () => {
-    let x = macScreen.offsetWidth / 2;
-    let y = macScreen.offsetHeight / 2;
-    for (let el: HTMLElement | null = macScreen; el && el !== mac; el = el.offsetParent as HTMLElement | null) {
-      x += el.offsetLeft;
-      y += el.offsetTop;
-    }
-    return { x, y };
-  };
-  const zoom = () =>
-    Math.min((stage.clientWidth * 0.96) / macScreen.offsetWidth, room() / macScreen.offsetHeight);
-  const placeOrigin = () => {
-    const { x, y } = screenCenter();
-    gsap.set(mac, { transformOrigin: `${x}px ${y}px` });
-  };
-  placeOrigin();
-
-  const macOff = $('[data-screen-off]', mac);
   const phoneOff = $('[data-screen-off]', phone);
 
-  const tl = gsap.timeline({
+  tl = gsap.timeline({
     defaults: { ease: 'none' },
     scrollTrigger: {
       trigger: section,
@@ -156,7 +167,6 @@ export function setupShowcase(reduceMotion: boolean) {
       end: 'bottom bottom',
       scrub: 1,
       invalidateOnRefresh: true,
-      onRefresh: placeOrigin,
       onUpdate: (self) => {
         const ready = self.progress > 0.9;
         if (ready !== section.classList.contains('is-ready')) {
@@ -166,26 +176,6 @@ export function setupShowcase(reduceMotion: boolean) {
       },
     },
   });
-
-  // MacBook: veko sa otvorí, displej sa rozsvieti, priblíži sa na celú plochu
-  tl.fromTo(
-    mac,
-    { y: () => -lid.offsetHeight * 0.3, scale: 0.72 },
-    { y: 0, scale: 1, duration: 0.45, ease: 'power1.inOut' },
-    0,
-  )
-    .fromTo(lid, { rotateX: -88 }, { rotateX: 0, duration: 0.45, ease: 'power2.inOut' }, 0)
-    .fromTo(macOff, { opacity: 1 }, { opacity: 0, duration: 0.14 }, 0.32)
-    .to(
-      mac,
-      {
-        y: () => mac.offsetHeight / 2 - screenCenter().y,
-        scale: zoom,
-        duration: 0.4,
-        ease: 'power2.inOut',
-      },
-      0.55,
-    );
 
   // iPhone: vyletí zospodu, otočí sa k nám a rozsvieti sa
   tl.fromTo(
