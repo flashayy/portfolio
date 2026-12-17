@@ -134,7 +134,6 @@ const sk = {
     },
   },
   footer: {
-    made: 'Navrhnuté a naprogramované mnou',
     top: 'Späť hore',
   },
   notFound: {
@@ -278,7 +277,6 @@ const en: Content = {
     },
   },
   footer: {
-    made: 'Designed & developed by me',
     top: 'Back to top',
   },
   notFound: {
