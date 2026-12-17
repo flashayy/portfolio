@@ -19,14 +19,10 @@
   :global(.has-cursor) .cursor-label {
     display: block;
   }
-  .cursor {
-    mix-blend-mode: difference;
-  }
-  .cursor.on-brand {
-    mix-blend-mode: normal;
-  }
   .cursor.on-brand .cursor__dot {
     background: var(--ink);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
   .cursor__dot {
     position: absolute;
@@ -34,7 +30,9 @@
     height: 10px;
     margin: -5px 0 0 -5px;
     border-radius: 50%;
-    background: #ffffff;
+    background: transparent;
+    -webkit-backdrop-filter: grayscale(1) invert(1) contrast(1.6);
+    backdrop-filter: grayscale(1) invert(1) contrast(1.6);
     transition:
       transform 0.45s var(--ease-out),
       opacity 0.3s,
