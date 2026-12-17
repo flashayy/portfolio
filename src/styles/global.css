@@ -40,6 +40,11 @@
 }
 
 /* Reset */
+/* Atribút hidden vždy skryje prvok (aj keď mu CSS nastavuje display) */
+[hidden] {
+  display: none !important;
+}
+
 *,
 *::before,
 *::after {
