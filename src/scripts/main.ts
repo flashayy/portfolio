@@ -396,6 +396,9 @@ function setupCursor() {
   );
 
   document.addEventListener('pointerover', (e) => {
+    // Nad vloženým webom má prehliadač vlastný kurzor, náš sa skryje
+    const inFrame = (e.target as Element | null)?.tagName === 'IFRAME';
+    layers.forEach((el) => el.classList.toggle('is-hidden', inFrame));
     const target = (e.target as Element | null)?.closest<HTMLElement>('[data-cursor], a, button');
     const text = target?.dataset.cursor;
     cursor.classList.toggle('has-label', !!text);
@@ -611,6 +614,48 @@ function flowBackground() {
       scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: 1.2 },
     },
   );
+  // Pod obsahom žiara zjemnie (čitateľnosť), pri kontakte sa vráti a zväčší na celú obrazovku
+  const full = qs('[data-flow-full]');
+  const footer = qs('[data-footer]');
+  const panel = qs('[data-footer-panel]');
+  if (full) {
+    gsap.fromTo(
+      full,
+      { opacity: 1 },
+      { opacity: 0.55, ease: 'none', scrollTrigger: { start: 0, end: () => innerHeight * 0.9, scrub: true } },
+    );
+    if (footer) {
+      gsap.fromTo(
+        full,
+        { opacity: 0.55, scale: 1 },
+        {
+          opacity: 1,
+          scale: 2.6,
+          ease: 'power1.in',
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: footer,
+            start: 'top bottom',
+            end: 'top top',
+            scrub: 1,
+            onUpdate: (self) => window.dispatchEvent(new CustomEvent('flow:full', { detail: self.progress })),
+          },
+        },
+      );
+    }
+    if (panel) {
+      gsap.fromTo(
+        panel,
+        { '--panel-fill': 1 },
+        {
+          '--panel-fill': 0.35,
+          ease: 'none',
+          scrollTrigger: { trigger: panel, start: 'top 75%', end: 'top 15%', scrub: true },
+        },
+      );
+    }
+  }
+
   const sy = gsap.quickTo(vel, 'scaleY', { duration: 0.7, ease: 'power3.out' });
   const sx = gsap.quickTo(vel, 'scaleX', { duration: 0.7, ease: 'power3.out' });
   const op = gsap.quickTo(vel, 'opacity', { duration: 0.7, ease: 'power3.out' });

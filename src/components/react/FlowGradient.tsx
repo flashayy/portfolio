@@ -18,6 +18,17 @@ export default function FlowGradient() {
   // Na mobile jemnejšie zrno a vyššie rozlíšenie, aby zrnká neboli hranaté
   const [small] = useState(() => matchMedia('(max-width: 900px)').matches);
 
+  // Pri kontakte je žiara zväčšená; zrno sa zjemní, aby ostalo rovnako jemné a text čitateľný
+  const [full, setFull] = useState(0);
+  useEffect(() => {
+    const on = (e: Event) => {
+      const v = Math.round((e as CustomEvent<number>).detail * 20) / 20;
+      setFull((f) => (f === v ? f : v));
+    };
+    window.addEventListener('flow:full', on);
+    return () => window.removeEventListener('flow:full', on);
+  }, []);
+
   useEffect(() => {
     const observer = new MutationObserver(() => setTheme(readTheme()));
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
@@ -34,8 +45,10 @@ export default function FlowGradient() {
       scale={1.15}
       softness={1}
       silk={0.75}
-      grainAmount={small ? (theme === 'dark' ? 0.09 : 0.06) : theme === 'dark' ? 0.2 : 0.14}
-      grainSize={small ? 1 : 2.2}
+      grainAmount={
+        (small ? (theme === 'dark' ? 0.09 : 0.06) : theme === 'dark' ? 0.2 : 0.14) * (1 - full * 0.55)
+      }
+      grainSize={(small ? 1 : 2.2) * (1 - full * 0.6)}
       grainAnimated
       contrast={1.05}
       saturation={1.1}

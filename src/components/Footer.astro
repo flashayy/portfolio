@@ -84,7 +84,8 @@ const year = new Date().getFullYear();
     padding: 0 0 0;
   }
   .footer__panel {
-    background: var(--brand);
+    /* Pri príchode ku kontaktu panel zprehľadnie a pod ním je žiara na celú obrazovku */
+    background: color-mix(in srgb, var(--brand) calc(var(--panel-fill, 1) * 100%), transparent);
     color: var(--ink);
     --muted: var(--ink);
     --faint: color-mix(in srgb, var(--ink) 18%, transparent);

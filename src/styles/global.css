@@ -355,19 +355,7 @@ ul {
     opacity: 1;
   }
 }
-/* Pod obsahom žiara zjemnie, aby text ostal čitateľný */
-@supports (animation-timeline: scroll()) {
-  .flow {
-    animation: flow-dim linear both;
-    animation-timeline: scroll(root);
-    animation-range: 0 90vh;
-  }
-}
-@keyframes flow-dim {
-  to {
-    opacity: var(--flow-opacity-content, 0.55);
-  }
-}
+/* Stlmenie pod obsahom a zväčšenie pri kontakte riadi GSAP (flowBackground) */
 @media (prefers-reduced-motion: reduce) {
   .flow__swell {
     animation: none;
@@ -427,8 +415,10 @@ ul {
 }
 
 /* Kurzor */
+.has-cursor,
+.has-cursor *,
 .has-cursor [data-cursor] {
-  cursor: none;
+  cursor: none !important;
 }
 
 /* Prepnutie témy */

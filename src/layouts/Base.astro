@@ -93,10 +93,12 @@ import FlowGradient from '../components/react/FlowGradient';
     <Cursor />
     <div class="flow" aria-hidden="true" data-flow>
       <div class="flow__bloom" data-flow-bloom>
+        <div class="flow__layer" data-flow-full>
         <div class="flow__layer" data-flow-vel>
           <div class="flow__layer flow__rise" data-flow-rise>
             <div class="flow__swell"><FlowGradient client:only="react" /></div>
           </div>
+        </div>
         </div>
       </div>
     </div>

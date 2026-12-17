@@ -153,6 +153,12 @@ const other = otherLang(lang);
   .lang:hover span:not(.is-active):not(.lang__sep) {
     color: var(--accent-fg);
   }
+  /* S vlastným kurzorom hover nefarbí na magentu: invertujúci kurzor z nej robil zelenú,
+     takto je prvok pod kurzorom v jeho kontrastnej farbe */
+  :global(.has-cursor) .header__brand:hover .header__logo,
+  :global(.has-cursor) .lang:hover span:not(.is-active):not(.lang__sep) {
+    color: var(--fg);
+  }
   .theme-toggle {
     width: 36px;
     height: 36px;
