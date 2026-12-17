@@ -54,7 +54,12 @@ const tones = ['neutral', 'brand', 'gradient'];
   .services__stack {
     display: flex;
     flex-direction: column;
-    gap: 4vh;
+    gap: 12vh;
+  }
+  @media (max-width: 900px) {
+    .services__stack {
+      gap: 25vh;
+    }
   }
   .card {
     position: sticky;

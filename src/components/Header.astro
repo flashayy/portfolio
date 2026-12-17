@@ -98,7 +98,7 @@ const other = otherLang(lang);
     backdrop-filter: blur(14px) saturate(1.4);
     -webkit-backdrop-filter: blur(14px) saturate(1.4);
   }
-  /* Mobil: bez rozmazania pozadia */
+  /* Mobil */
   @media (hover: none), (pointer: coarse) {
     .header.is-scrolled {
       background: color-mix(in srgb, var(--bg) 94%, transparent);
@@ -153,8 +153,6 @@ const other = otherLang(lang);
   .lang:hover span:not(.is-active):not(.lang__sep) {
     color: var(--accent-fg);
   }
-  /* S vlastným kurzorom hover nefarbí na magentu: invertujúci kurzor z nej robil zelenú,
-     takto je prvok pod kurzorom v jeho kontrastnej farbe */
   :global(.has-cursor) .header__brand:hover .header__logo,
   :global(.has-cursor) .lang:hover span:not(.is-active):not(.lang__sep) {
     color: var(--fg);

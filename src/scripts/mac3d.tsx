@@ -5,16 +5,9 @@ import { ContactShadows, useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
-/*
- * 3D MacBook: model „MacBook Pro PROLED XDR“ od Ranguel (Sketchfab, CC BY 4.0),
- * zmenšený a skomprimovaný. Veko sa otvára na pánte, na displeji je živý web.
- */
 const MODEL = '/models/macbook.glb';
-/** Pánt a displej v súradniciach pôvodného modelu */
 const HINGE = new THREE.Vector3(0, 0, -0.105);
-/** Displej smeruje na −y veka; y = povrch skla */
 const SCREEN = { y: 0.0038, z: 0.1095, w: 0.3022, h: 0.1988 };
-/** Veko zatvorené (rad) */
 const CLOSED = 0;
 const PX_W = 1512;
 const PX_H = 982;
@@ -33,10 +26,6 @@ const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const seg = (p: number, a: number, b: number) => clamp01((p - a) / (b - a));
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
-/**
- * Projektívna transformácia obdĺžnika W×H na štvoruholník (rohy v pixeloch: ľavý horný,
- * pravý horný, pravý dolný, ľavý dolný). Jedna matica bez vnoreného 3D, v každom prehliadači rovnako.
- */
 function quadMatrix(w: number, h: number, q: number[]) {
   const [x0, y0, x1, y1, x2, y2, x3, y3] = q;
   const dx1 = x1 - x2, dx2 = x3 - x2, dy1 = y1 - y2, dy2 = y3 - y2;
@@ -68,7 +57,6 @@ function Laptop({ opts, host }: { opts: Mac3DOptions; host: HTMLElement }) {
   const { scene } = useGLTF(MODEL, false, true);
   const { camera, size } = useThree();
 
-  // Veko presunieme do vlastného pántu, aby sa dalo otáčať okolo osi X
   const { body, lid, open } = useMemo(() => {
     const lid = scene.getObjectByName('Lid')!;
     const body = scene.getObjectByName('Case')!;
@@ -105,7 +93,6 @@ function Laptop({ opts, host }: { opts: Mac3DOptions; host: HTMLElement }) {
     [],
   );
 
-  // Displej v otvorenej polohe: stred a smer, odkiaľ naň kamera pozerá
   useMemo(() => {
     const e = new THREE.Euler(open, 0, 0);
     v.center.set(0, SCREEN.y, SCREEN.z).applyEuler(e).add(HINGE);
@@ -117,19 +104,18 @@ function Laptop({ opts, host }: { opts: Mac3DOptions; host: HTMLElement }) {
     smooth.current += (target - smooth.current) * Math.min(1, dt * 10);
     const p = smooth.current;
 
-    // 1) veko sa otvorí a notebook sa natočí k nám
+    // Otvorenie veka
     const lift = ease(seg(p, 0.02, 0.5));
     hinge.current.rotation.x = THREE.MathUtils.lerp(CLOSED, open, lift);
     rig.current.rotation.y = THREE.MathUtils.lerp(-0.55, 0, ease(seg(p, 0, 0.55)));
-    // 2) displej sa rozsvieti
+    // Rozsvietenie displeja
     const on = seg(p, 0.32, 0.48);
 
-    // 3) kamera sa priblíži, až displej zaplní obrazovku
+    // Priblíženie kamery
     const aspect = size.width / size.height;
     const t = Math.tan((FOV * Math.PI) / 360);
     const dist = Math.max((SCREEN.h / 2) / (t * 0.84), (SCREEN.w / 2) / (t * aspect * 0.94));
     v.to.copy(v.center).addScaledVector(v.normal, dist);
-    // Zatvorený je ďalej (celý v zábere), pri otváraní sa kamera jemne priblíži
     const far = THREE.MathUtils.lerp(1.12, 0.86, lift) * Math.max(1, 1.45 / aspect);
     v.from.set(0, 0.36 * far, 0.62 * far);
     v.lookFrom.set(0, THREE.MathUtils.lerp(0.0, 0.07, lift), 0);
@@ -138,7 +124,7 @@ function Laptop({ opts, host }: { opts: Mac3DOptions; host: HTMLElement }) {
     v.look.lerpVectors(v.lookFrom, v.center, zoom);
     camera.lookAt(v.look);
 
-    // 4) web na displeji: rohy 3D displeja premietnuté do pixelov
+    // Web na displeji
     camera.updateMatrixWorld();
     hinge.current.updateWorldMatrix(true, false);
     v.corners.forEach((c, i) => {
@@ -169,7 +155,6 @@ function Laptop({ opts, host }: { opts: Mac3DOptions; host: HTMLElement }) {
 }
 
 function App({ opts, host }: { opts: Mac3DOptions; host: HTMLElement }) {
-  // Kreslí sa iba keď je sekcia na obrazovke
   const [on, setOn] = useState(true);
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => setOn(e.isIntersecting), { rootMargin: '200px 0px' });
@@ -194,7 +179,6 @@ function App({ opts, host }: { opts: Mac3DOptions; host: HTMLElement }) {
   );
 }
 
-/** Pripojí 3D MacBook do hostiteľa; bez WebGL ukáže displej naplocho */
 export function mountMac3D(opts: Mac3DOptions) {
   const gl = document.createElement('canvas').getContext('webgl2');
   if (!gl) {
@@ -203,7 +187,6 @@ export function mountMac3D(opts: Mac3DOptions) {
     opts.onReady();
     return () => {};
   }
-  // Vrstva nad plátnom; displej v nej natiahne matica z rohov 3D displeja
   const layer = document.createElement('div');
   layer.style.cssText = 'position:absolute;inset:0;pointer-events:none;overflow:hidden';
   const host = document.createElement('div');

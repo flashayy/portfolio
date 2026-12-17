@@ -2,7 +2,6 @@ export const langs = ['sk', 'en'] as const;
 export type Lang = (typeof langs)[number];
 export const defaultLang: Lang = 'sk';
 
-/** URL sekcie projektov */
 const workSegment: Record<Lang, string> = { sk: 'projekty', en: 'work' };
 
 const prefix = (lang: Lang) => (lang === defaultLang ? '' : `/${lang}`);

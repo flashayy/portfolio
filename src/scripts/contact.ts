@@ -6,7 +6,6 @@ type ScrollFn = (target: HTMLElement, offset?: number) => void;
 const EASE = 'expo.out';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-/** Kontaktný formulár: validácia, odoslanie cez Web3Forms, poďakovanie. */
 export function setupContact(scrollTo: ScrollFn, reduceMotion: boolean) {
   const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
   const success = document.querySelector<HTMLElement>('[data-form-success]');
@@ -101,7 +100,6 @@ export function setupContact(scrollTo: ScrollFn, reduceMotion: boolean) {
     });
     payload.subject = `${d.subject}: ${name}`;
 
-    // Bez kľúča: mailto
     if (!d.endpoint) {
       const body = [
         payload.message,

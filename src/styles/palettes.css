@@ -1,4 +1,4 @@
-/* Farebné palety (výber: palette v site.ts) */
+/* Farebné palety */
 
 /* Oranžová */
 [data-palette='orange'] {
@@ -100,14 +100,8 @@
   --glow-second: none;
   --glow-opacity: 0;
   --glow-blend: normal;
-  /* žiara: tmavý režim */
-  --flow-1: #ff6fb3;
-  --flow-2: #ff2e96;
-  --flow-3: #c20066;
-  --flow-4: #4a0027;
+  /* Žiara */
   --flow-opacity: 0.95;
-  --flow-grain: 1;
-  --flow-opacity-content: 0.55;
 
   /* Tretia karta služieb */
   --gradient: #f5f5f5;
@@ -124,14 +118,8 @@
   --gradient: #1a1a1a;
   --gradient-base: #1a1a1a;
   --on-gradient: #f5f5f5;
-  /* žiara: svetlý režim */
-  --flow-1: #ff007f;
-  --flow-2: #ff4fa3;
-  --flow-3: #ff9ccb;
-  --flow-4: #ffdcec;
+  /* Žiara */
   --flow-opacity: 1;
-  --flow-grain: 0.8;
-  --flow-opacity-content: 0.55;
 }
 /* Bez žiar na pozadí */
 [data-palette='magenta'] .hero__glow,

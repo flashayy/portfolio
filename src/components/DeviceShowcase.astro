@@ -31,7 +31,7 @@ const live = embed || !screens;
     <div class="mac3d" data-device="desktop">
       <div class="mac3d__canvas" data-mac3d></div>
       <div class="mac__screen" data-screen>
-      <div class="os" data-vscreen data-w="1512" data-h="982">
+      <div class="os" data-vscreen data-w="1512">
         <div class="os__wall" aria-hidden="true"></div>
         <div class="os__menubar" aria-hidden="true">
           <span class="os__logo"></span>
@@ -95,7 +95,7 @@ const live = embed || !screens;
         <span class="phone__btn phone__btn--down" aria-hidden="true"></span>
         <span class="phone__btn phone__btn--power" aria-hidden="true"></span>
         <div class="phone__screen" data-screen>
-          <div class="ios" data-vscreen data-w="393" data-h="852">
+          <div class="ios" data-vscreen data-w="393">
             <div class="ios__status" aria-hidden="true">
               <span data-clock="mobile"></span>
               <span class="ios__island"></span>
@@ -146,7 +146,6 @@ const live = embed || !screens;
     position: relative;
     margin-top: clamp(4rem, 9vw, 8rem);
   }
-  /* Scéna sa pripne cez sticky, bez presúvania v DOM (iframe sa tak nenačíta znova) */
   @media (prefers-reduced-motion: no-preference) {
     :global(.js) .showcase {
       height: 320svh;
@@ -175,7 +174,7 @@ const live = embed || !screens;
     box-shadow: 0 12px 40px rgb(0 0 0 / 0.25);
   }
 
-  /* Uvedenie autora modelu (licencia CC BY), pod sekciou */
+  /* Autor modelu */
   .showcase__credit {
     margin-top: 0.75rem;
     font-size: 0.75rem;
@@ -249,7 +248,7 @@ const live = embed || !screens;
     visibility: hidden;
   }
 
-  /* MacBook (3D model, viď scripts/mac3d.tsx) */
+  /* MacBook */
   .mac3d {
     position: relative;
     width: 100%;
@@ -261,14 +260,12 @@ const live = embed || !screens;
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.9s var(--ease-out);
-    /* Keď scéna odchádza, spodok MacBooku sa stratí plynulo, nie ostrým rezom */
     -webkit-mask-image: linear-gradient(#000 80%, transparent);
     mask-image: linear-gradient(#000 80%, transparent);
   }
   .is-3d .mac3d__canvas {
     opacity: 1;
   }
-  /* Kým sa displej nepresunie do 3D, je skrytý */
   .mac3d > .mac__screen {
     position: absolute;
     visibility: hidden;
@@ -281,7 +278,7 @@ const live = embed || !screens;
     border-radius: 10px 10px 4px 4px;
     background: #000;
   }
-  /* Bez WebGL: displej naplocho */
+  /* Bez WebGL */
   .mac3d__canvas.is-flat {
     display: grid;
     place-items: center;
@@ -300,7 +297,7 @@ const live = embed || !screens;
     background: #050506;
   }
 
-  /* Virtuálna obrazovka: kreslí sa v skutočnej veľkosti a zmenší sa */
+  /* Virtuálna obrazovka */
   [data-vscreen] {
     position: absolute;
     top: 0;
@@ -384,7 +381,6 @@ const live = embed || !screens;
     background: currentColor;
   }
 
-  /* Safari na celú obrazovku pod lištou */
   .os__window {
     position: absolute;
     top: 34px;
@@ -565,12 +561,6 @@ const live = embed || !screens;
     transform: none;
     width: 100vw;
     height: 100vh;
-  }
-  .mac__screen:fullscreen .mac__off {
-    display: none;
-  }
-  .mac__screen:fullscreen .os__window {
-    top: 34px;
   }
 
   /* iPhone */

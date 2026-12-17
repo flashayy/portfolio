@@ -11,7 +11,8 @@ interface Props {
 const { lang } = Astro.props;
 const c = t(lang).work;
 const projects = await getProjects(lang);
-const filters = (['all', 'web', 'graphic'] as const).map((key) => ({
+const used = (['web', 'graphic'] as const).filter((key) => projects.some((p) => p.data.category === key));
+const filters = (used.length > 1 ? (['all', ...used] as const) : []).map((key) => ({
   key,
   label: c.filters[key],
 }));
@@ -25,20 +26,22 @@ const filters = (['all', 'web', 'graphic'] as const).map((key) => ({
       </h1>
       <div class="windex__sub">
         <p class="muted" data-intro>{c.indexIntro}</p>
-        <div class="windex__filters" role="group" aria-label="Filter" data-intro>
-          {
-            filters.map((f, i) => (
-              <button
-                type="button"
-                class="windex__filter mono"
-                data-filter={f.key}
-                aria-pressed={i === 0 ? 'true' : 'false'}
-              >
-                {f.label}
-              </button>
-            ))
-          }
-        </div>
+        {
+          filters.length > 0 && (
+            <div class="windex__filters" role="group" aria-label="Filter" data-intro>
+              {filters.map((f, i) => (
+                <button
+                  type="button"
+                  class="windex__filter mono"
+                  data-filter={f.key}
+                  aria-pressed={i === 0 ? 'true' : 'false'}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
+          )
+        }
       </div>
     </header>
 

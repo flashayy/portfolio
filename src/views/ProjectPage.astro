@@ -17,7 +17,6 @@ const { lang, project, next } = Astro.props;
 const c = t(lang);
 const d = project.data;
 const { Content } = await render(project);
-// Náhľad pri zdieľaní: mockup projektu
 const ogImage = await getImage({ src: d.cover, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 82 });
 
 const other = otherLang(lang);
@@ -69,7 +68,6 @@ const meta = [
     </header>
     </div>
 
-    {/* Web projektu v 3D MacBooku namiesto fotky; bez webu ostane fotka */}
     {
       d.url ? (
         <DeviceShowcase lang={lang} url={d.url} title={d.title} embed={d.embed} screens={d.screens} />

@@ -1,6 +1,5 @@
 import type { Lang } from '../i18n/utils';
 
-/** Texty webu (SK a EN) */
 const sk = {
   meta: {
     title: 'Web developer & grafický dizajnér',

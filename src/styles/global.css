@@ -1,7 +1,7 @@
 @import '@fontsource-variable/archivo/wdth.css';
 @import './palettes.css';
 
-/* Tokeny (farby sú v palettes.css) */
+/* Tokeny */
 :root {
   --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
 
@@ -11,7 +11,6 @@
   --header-h: 76px;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
 
   --step--1: clamp(0.8rem, 0.78rem + 0.1vw, 0.875rem);
   --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
@@ -19,7 +18,6 @@
   --step-2: clamp(1.5rem, 1.25rem + 1.2vw, 2.25rem);
   --step-3: clamp(2rem, 1.5rem + 2.5vw, 3.75rem);
   --step-4: clamp(2.75rem, 1.8rem + 4.8vw, 6.5rem);
-  --step-5: clamp(3.5rem, 2rem + 8vw, 10rem);
 }
 
 :root,
@@ -40,7 +38,6 @@
 }
 
 /* Reset */
-/* Atribút hidden vždy skryje prvok (aj keď mu CSS nastavuje display) */
 [hidden] {
   display: none !important;
 }
@@ -298,7 +295,7 @@ ul {
   margin: -0.16em -0.06em -0.06em;
 }
 
-/* Grain gradient: svetlo napúčajúce zo spodného okraja, ťažké zrno */
+/* Žiara na pozadí */
 .flow {
   position: fixed;
   inset: 0;
@@ -326,7 +323,6 @@ ul {
 .js .flow__rise {
   opacity: 0;
 }
-/* Stred plátna sedí na spodnom okraji, svetlo z neho napúča nahor */
 .flow__swell {
   position: absolute;
   inset: 0;
@@ -355,7 +351,6 @@ ul {
     opacity: 1;
   }
 }
-/* Stlmenie pod obsahom a zväčšenie pri kontakte riadi GSAP (flowBackground) */
 @media (prefers-reduced-motion: reduce) {
   .flow__swell {
     animation: none;
@@ -375,7 +370,7 @@ ul {
 [data-theme='light'] .grain {
   opacity: 0.05;
 }
-/* Dotykové zariadenia: statický šum */
+/* Dotykové zariadenia */
 @media (hover: none), (pointer: coarse) {
   .grain {
     inset: 0;

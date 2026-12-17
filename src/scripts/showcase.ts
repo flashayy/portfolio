@@ -2,7 +2,6 @@ import gsap from 'gsap';
 
 type Mode = 'desktop' | 'mobile';
 
-/** Ukážka webu projektu v MacBooku a iPhone: otvorenie pri scrolle, živý web, celá obrazovka */
 export function setupShowcase(reduceMotion: boolean) {
   const section = document.querySelector<HTMLElement>('[data-showcase]');
   if (!section) return;
@@ -17,7 +16,7 @@ export function setupShowcase(reduceMotion: boolean) {
   const phone = $('[data-phone]');
   const lang = document.documentElement.lang || 'sk';
 
-  // Virtuálna obrazovka sa kreslí v skutočnom rozlíšení a zmenší sa do displeja
+  // Virtuálna obrazovka
   const fit = (v: HTMLElement) => {
     const box = v.parentElement!;
     if (document.fullscreenElement === box) {
@@ -51,11 +50,10 @@ export function setupShowcase(reduceMotion: boolean) {
   tick();
   setInterval(tick, 20000);
 
-  // Obsah sa načíta až blízko sekcie, iba pre zobrazené zariadenie
+  // Načítanie obsahu
   let near = false;
   let mode: Mode = matchMedia('(max-width: 900px)').matches ? 'mobile' : 'desktop';
   let tl: gsap.core.Timeline | null = null;
-  // Desktop web sa načíta až keď je displej v 3D (presun iframu by ho načítal znova)
   let macReady = false;
   let mac3d = false;
   const load = (m: Mode) => {
@@ -68,7 +66,7 @@ export function setupShowcase(reduceMotion: boolean) {
       if (!el.getAttribute('src')) el.setAttribute('src', el.dataset.src!);
     });
   };
-  // 3D MacBook (three.js) sa stiahne až pri prvom zobrazení desktopu
+  // 3D MacBook
   const mount3D = () => {
     if (mac3d) return;
     mac3d = true;
@@ -89,7 +87,7 @@ export function setupShowcase(reduceMotion: boolean) {
     );
   };
 
-  // Interakcia so stránkou až po kliknutí, aby scroll ostal stránke
+  // Interakcia s webom
   const targets = $$('[data-view] iframe, [data-snap]');
   const setLive = (on: boolean, from?: Element) => {
     section.classList.toggle('is-live', on);
@@ -134,7 +132,7 @@ export function setupShowcase(reduceMotion: boolean) {
     }),
   );
 
-  // Celá obrazovka s macOS rozhraním
+  // Celá obrazovka
   const fsBtn = $<HTMLButtonElement>('[data-fs]');
   const exitBtn = $<HTMLButtonElement>('[data-fs-exit]');
   if (!macScreen.requestFullscreen) fsBtn.hidden = true;
@@ -155,7 +153,7 @@ export function setupShowcase(reduceMotion: boolean) {
     return;
   }
 
-  // Otvorenie pri scrolle (MacBook číta priebeh v mac3d.tsx)
+  // Otvorenie pri scrolle
   const room = () => stage.clientHeight - 2 * (head.offsetHeight + 28);
   const phoneOff = $('[data-screen-off]', phone);
 
@@ -177,7 +175,7 @@ export function setupShowcase(reduceMotion: boolean) {
     },
   });
 
-  // iPhone: vyletí zospodu, otočí sa k nám a rozsvieti sa
+  // iPhone
   tl.fromTo(
     phone,
     { yPercent: 75, rotateX: 50, rotateZ: -12, scale: 0.8 },

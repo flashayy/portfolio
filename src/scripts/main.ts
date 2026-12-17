@@ -143,7 +143,6 @@ function runPreloader(): Promise<void> {
     lenis?.start();
   };
 
-  // Skrátený reveal pri opakovanej návšteve
   if (root.classList.contains('reveal-quick')) {
     gsap.set(paths, { strokeOpacity: 0 });
     return new Promise((resolve) => {
@@ -206,7 +205,6 @@ function setupNavigation() {
     const url = new URL(a.href, location.href);
     if (url.origin !== location.origin) return;
 
-    // Kotva na tej istej stránke
     if (url.pathname === location.pathname && url.hash) {
       const el = document.getElementById(decodeURIComponent(url.hash.slice(1)));
       if (el) {
@@ -315,7 +313,6 @@ function setupTheme() {
     meta?.setAttribute('content', getComputedStyle(root).getPropertyValue('--bg').trim() || '#000000');
   };
 
-  /** Uloží ručnú voľbu témy */
   const choose = (theme: Theme) => {
     apply(theme);
     try {
@@ -396,7 +393,6 @@ function setupCursor() {
   );
 
   document.addEventListener('pointerover', (e) => {
-    // Nad vloženým webom má prehliadač vlastný kurzor, náš sa skryje
     const inFrame = (e.target as Element | null)?.tagName === 'IFRAME';
     layers.forEach((el) => el.classList.toggle('is-hidden', inFrame));
     const target = (e.target as Element | null)?.closest<HTMLElement>('[data-cursor], a, button');
@@ -404,7 +400,6 @@ function setupCursor() {
     cursor.classList.toggle('has-label', !!text);
     labelEl.classList.toggle('has-label', !!text);
     cursor.classList.toggle('is-hover', !!target && !text);
-    // Plochy vo farbe značky
     const onBrand = !!(e.target as Element | null)?.closest(
       '[data-footer-panel], .work__more, .btn, .to-top, .card--brand',
     );
@@ -539,7 +534,6 @@ function prepareIntro() {
   const items = qsa('[data-intro]');
   if (items.length) intro.from(items, { y: 24, autoAlpha: 0, duration: 1.2, stagger: 0.07 }, 0.4);
 
-  // Svetlo napučí zospodu spolu s nadpisom
   const rise = qs('[data-flow-rise]');
   if (rise)
     intro.fromTo(
@@ -599,7 +593,6 @@ function heroScroll() {
   });
 }
 
-/** Žiara na pozadí: pri scrolle napučí vyššie, pri rýchlom scrolle sa vytiahne a rozžiari */
 function flowBackground() {
   const bloom = qs('[data-flow-bloom]');
   const vel = qs('[data-flow-vel]');
@@ -614,7 +607,6 @@ function flowBackground() {
       scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: 1.2 },
     },
   );
-  // Pod obsahom žiara zjemnie (čitateľnosť)
   const full = qs('[data-flow-full]');
   if (full) {
     gsap.fromTo(
@@ -636,7 +628,6 @@ function flowBackground() {
   });
 }
 
-/** Parallax pre [data-parallax] */
 function parallax() {
   qsa('[data-parallax]').forEach((el) => {
     const amount = Number(el.dataset.parallax) || -20;

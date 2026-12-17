@@ -121,7 +121,6 @@ const c = t(lang);
     line-height: 1.02;
     letter-spacing: -0.02em;
   }
-  /* Akcent sedí na žiare, preto svetlejší (tmavý režim) a tmavší (svetlý režim) */
   .hero__role .accent {
     color: #ffb8da;
   }
@@ -131,7 +130,6 @@ const c = t(lang);
   .hero__tagline {
     grid-column: 5 / span 4;
     max-width: 38ch;
-    /* Sedí nad svetlom, preto sýtejšia než bežný sivý text */
     color: color-mix(in srgb, var(--fg) 88%, transparent);
   }
   @media (max-width: 900px) {
@@ -155,7 +153,7 @@ const c = t(lang);
       left: -45vw;
       bottom: -30vw;
     }
-    /* Mobil: žiara bez pohybu */
+    /* Mobil */
     .hero__blob {
       animation: none !important;
     }

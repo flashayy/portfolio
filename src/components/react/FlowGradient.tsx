@@ -3,7 +3,6 @@ import Grainient from './Grainient';
 
 type Theme = 'dark' | 'light';
 
-/** Farby od okraja (splýva s pozadím) po žiarivé jadro */
 const PALETTES: Record<Theme, string[]> = {
   dark: ['#1a1a1a', '#2a0016', '#7a0040', '#d1006a', '#ff2e96', '#ff8cc4'],
   light: ['#f5f5f5', '#fde3ef', '#ffb3d6', '#ff5aa8', '#f2007a', '#c70063'],
@@ -11,7 +10,6 @@ const PALETTES: Record<Theme, string[]> = {
 
 const readTheme = (): Theme => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
 
-/** Zrnité svetlo na pozadí (WebGL shader z React Bits) */
 export default function FlowGradient() {
   const [theme, setTheme] = useState<Theme>(readTheme);
   const [fine] = useState(() => matchMedia('(hover: hover) and (pointer: fine)').matches);
@@ -32,7 +30,6 @@ export default function FlowGradient() {
       scale={1.15}
       softness={1}
       silk={0.75}
-      // Jemné zrno po jednotlivých pixeloch displeja (prirodzené, nie hranaté zhluky)
       grainAmount={theme === 'dark' ? 0.11 : 0.075}
       grainSize={1}
       grainAnimated
