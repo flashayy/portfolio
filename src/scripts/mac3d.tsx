@@ -1,7 +1,7 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { ContactShadows, Html, useGLTF } from '@react-three/drei';
+import { ContactShadows, useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
@@ -18,8 +18,6 @@ const SCREEN = { y: 0.0038, z: 0.1095, w: 0.3022, h: 0.1988 };
 const CLOSED = 0;
 const PX_W = 1512;
 const PX_H = 982;
-/** drei Html: 1 CSS px = 1/40 jednotky */
-const HTML_SCALE = (SCREEN.w / PX_W) * 40;
 const FOV = 28;
 
 export type Mac3DOptions = {
@@ -34,6 +32,22 @@ export type Mac3DOptions = {
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const seg = (p: number, a: number, b: number) => clamp01((p - a) / (b - a));
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+
+/**
+ * Projektívna transformácia obdĺžnika W×H na štvoruholník (rohy v pixeloch: ľavý horný,
+ * pravý horný, pravý dolný, ľavý dolný). Jedna matica bez vnoreného 3D, v každom prehliadači rovnako.
+ */
+function quadMatrix(w: number, h: number, q: number[]) {
+  const [x0, y0, x1, y1, x2, y2, x3, y3] = q;
+  const dx1 = x1 - x2, dx2 = x3 - x2, dy1 = y1 - y2, dy2 = y3 - y2;
+  const sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3;
+  const det = dx1 * dy2 - dx2 * dy1 || 1e-9;
+  const g = (sx * dy2 - dx2 * sy) / det;
+  const k = (dx1 * sy - sx * dy1) / det;
+  const a = x1 - x0 + g * x1, b = x3 - x0 + k * x3, c = x0;
+  const d = y1 - y0 + g * y1, e = y3 - y0 + k * y3, f = y0;
+  return `matrix3d(${a / w},${d / w},0,${g / w},${b / h},${e / h},0,${k / h},0,0,1,0,${c},${f},0,1)`;
+}
 
 function Environment() {
   const { gl, scene } = useThree();
@@ -50,9 +64,7 @@ function Environment() {
   return null;
 }
 
-function Laptop({ opts, layer }: { opts: Mac3DOptions; layer: HTMLElement }) {
-  // Stála vrstva pre HTML displej (inak ju drei pri zmene rodiča vytvorí znova)
-  const portal = useMemo(() => ({ current: layer }), [layer]);
+function Laptop({ opts, host }: { opts: Mac3DOptions; host: HTMLElement }) {
   const { scene } = useGLTF(MODEL, false, true);
   const { camera, size } = useThree();
 
@@ -71,9 +83,7 @@ function Laptop({ opts, layer }: { opts: Mac3DOptions; layer: HTMLElement }) {
 
   const hinge = useRef<THREE.Group>(null!);
   const rig = useRef<THREE.Group>(null!);
-  const host = useRef<HTMLDivElement | null>(null);
-  // Pôvodné miesto displeja: pri odpojení 3D vrstvy sa tam vráti
-  const park = useMemo(() => opts.screen.parentElement, [opts.screen]);
+  const ready = useRef(false);
   const smooth = useRef(opts.reduceMotion ? 1 : 0);
   const v = useMemo(
     () => ({
@@ -83,6 +93,14 @@ function Laptop({ opts, layer }: { opts: Mac3DOptions; layer: HTMLElement }) {
       to: new THREE.Vector3(),
       look: new THREE.Vector3(),
       lookFrom: new THREE.Vector3(0, 0.07, 0),
+      corners: [
+        new THREE.Vector3(-SCREEN.w / 2, SCREEN.y, SCREEN.z + SCREEN.h / 2),
+        new THREE.Vector3(SCREEN.w / 2, SCREEN.y, SCREEN.z + SCREEN.h / 2),
+        new THREE.Vector3(SCREEN.w / 2, SCREEN.y, SCREEN.z - SCREEN.h / 2),
+        new THREE.Vector3(-SCREEN.w / 2, SCREEN.y, SCREEN.z - SCREEN.h / 2),
+      ],
+      p: new THREE.Vector3(),
+      q: [0, 0, 0, 0, 0, 0, 0, 0],
     }),
     [],
   );
@@ -104,7 +122,7 @@ function Laptop({ opts, layer }: { opts: Mac3DOptions; layer: HTMLElement }) {
     hinge.current.rotation.x = THREE.MathUtils.lerp(CLOSED, open, lift);
     rig.current.rotation.y = THREE.MathUtils.lerp(-0.55, 0, ease(seg(p, 0, 0.55)));
     // 2) displej sa rozsvieti
-    if (host.current) host.current.style.opacity = String(seg(p, 0.32, 0.48));
+    const on = seg(p, 0.32, 0.48);
 
     // 3) kamera sa priblíži, až displej zaplní obrazovku
     const aspect = size.width / size.height;
@@ -119,6 +137,24 @@ function Laptop({ opts, layer }: { opts: Mac3DOptions; layer: HTMLElement }) {
     camera.position.lerpVectors(v.from, v.to, zoom);
     v.look.lerpVectors(v.lookFrom, v.center, zoom);
     camera.lookAt(v.look);
+
+    // 4) web na displeji: rohy 3D displeja premietnuté do pixelov
+    camera.updateMatrixWorld();
+    hinge.current.updateWorldMatrix(true, false);
+    v.corners.forEach((c, i) => {
+      v.p.copy(c).applyMatrix4(hinge.current.matrixWorld).project(camera);
+      v.q[i * 2] = ((v.p.x + 1) / 2) * size.width;
+      v.q[i * 2 + 1] = ((1 - v.p.y) / 2) * size.height;
+    });
+    const [x0, y0, x1, y1, , , x3, y3] = v.q;
+    const facing = (x1 - x0) * (y3 - y0) - (y1 - y0) * (x3 - x0) > 1;
+    host.style.visibility = facing && on > 0 ? 'visible' : 'hidden';
+    host.style.opacity = String(on);
+    if (facing) host.style.transform = quadMatrix(PX_W, PX_H, v.q);
+    if (!ready.current) {
+      ready.current = true;
+      requestAnimationFrame(() => opts.onReady());
+    }
   });
 
   return (
@@ -126,34 +162,13 @@ function Laptop({ opts, layer }: { opts: Mac3DOptions; layer: HTMLElement }) {
       <primitive object={body} />
       <group ref={hinge} position={HINGE}>
         <primitive object={lid} />
-        <Html
-          transform
-          portal={portal}
-          position={[0, SCREEN.y, SCREEN.z]}
-          rotation={[Math.PI / 2, 0, 0]}
-          scale={HTML_SCALE}
-          zIndexRange={[4, 0]}
-        >
-          <div
-            className="mac3d__host"
-            style={{ width: PX_W, height: PX_H, opacity: 0 }}
-            ref={(el) => {
-              if (!el && host.current?.contains(opts.screen)) park?.appendChild(opts.screen);
-              host.current = el;
-              if (el && !el.contains(opts.screen)) {
-                el.appendChild(opts.screen);
-                requestAnimationFrame(() => opts.onReady());
-              }
-            }}
-          />
-        </Html>
       </group>
       <ContactShadows position={[0, -0.0092, 0]} opacity={0.55} scale={0.9} blur={2.6} far={0.2} frames={1} />
     </group>
   );
 }
 
-function App({ opts, layer }: { opts: Mac3DOptions; layer: HTMLElement }) {
+function App({ opts, host }: { opts: Mac3DOptions; host: HTMLElement }) {
   // Kreslí sa iba keď je sekcia na obrazovke
   const [on, setOn] = useState(true);
   useEffect(() => {
@@ -173,7 +188,7 @@ function App({ opts, layer }: { opts: Mac3DOptions; layer: HTMLElement }) {
       <Environment />
       <directionalLight position={[0.6, 1.2, 0.8]} intensity={0.7} />
       <Suspense fallback={null}>
-        <Laptop opts={opts} layer={layer} />
+        <Laptop opts={opts} host={host} />
       </Suspense>
     </Canvas>
   );
@@ -188,11 +203,17 @@ export function mountMac3D(opts: Mac3DOptions) {
     opts.onReady();
     return () => {};
   }
+  // Vrstva nad plátnom; displej v nej natiahne matica z rohov 3D displeja
   const layer = document.createElement('div');
   layer.style.cssText = 'position:absolute;inset:0;pointer-events:none;overflow:hidden';
+  const host = document.createElement('div');
+  host.className = 'mac3d__host';
+  host.style.cssText = `position:absolute;left:0;top:0;width:${PX_W}px;height:${PX_H}px;transform-origin:0 0;pointer-events:auto;visibility:hidden;opacity:0;will-change:transform`;
+  layer.appendChild(host);
+  host.appendChild(opts.screen);
   opts.host.insertAdjacentElement('afterend', layer);
   const root = createRoot(opts.host);
-  root.render(<App opts={opts} layer={layer} />);
+  root.render(<App opts={opts} host={host} />);
   return () => {
     root.unmount();
     layer.remove();

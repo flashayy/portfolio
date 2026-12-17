@@ -151,12 +151,13 @@ const dock = [
       </div>
     </div>
   </div>
-  <p class="showcase__credit mono container">
-    {c.credit}
-    <a href="https://sketchfab.com/3d-models/macbook-pro-proled-xdr-3e67c4dc4c124d94a33489f844584d08" target="_blank" rel="noopener noreferrer">Ranguel</a>,
-    <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
-  </p>
 </section>
+<p class="showcase__credit mono container">
+  {c.credit}
+  <a href="https://sketchfab.com/3d-models/macbook-pro-proled-xdr-3e67c4dc4c124d94a33489f844584d08" target="_blank" rel="noopener noreferrer">Ranguel</a>,
+  <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+</p>
+
 
 <style>
   .showcase {
@@ -192,20 +193,12 @@ const dock = [
     box-shadow: 0 12px 40px rgb(0 0 0 / 0.25);
   }
 
-  /* Uvedenie autora modelu: na spodku sekcie, ukáže sa až na konci */
+  /* Uvedenie autora modelu (licencia CC BY), pod sekciou */
   .showcase__credit {
-    position: absolute;
-    right: 5.5rem;
-    bottom: 0;
-    z-index: 3;
-    margin: 0;
-    padding-bottom: clamp(1.4rem, 3.4svh, 2.4rem);
+    margin-top: 0.75rem;
     font-size: 0.75rem;
     color: var(--muted);
     text-align: right;
-  }
-  [data-mode='mobile'] .showcase__credit {
-    display: none;
   }
   .showcase__credit a {
     color: inherit;
@@ -286,6 +279,9 @@ const dock = [
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.9s var(--ease-out);
+    /* Keď scéna odchádza, spodok MacBooku sa stratí plynulo, nie ostrým rezom */
+    -webkit-mask-image: linear-gradient(#000 80%, transparent);
+    mask-image: linear-gradient(#000 80%, transparent);
   }
   .is-3d .mac3d__canvas {
     opacity: 1;
@@ -302,7 +298,6 @@ const dock = [
     overflow: hidden;
     border-radius: 10px 10px 4px 4px;
     background: #000;
-    backface-visibility: hidden;
   }
   /* Bez WebGL: displej naplocho */
   .mac3d__canvas.is-flat {
