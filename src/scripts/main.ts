@@ -614,46 +614,14 @@ function flowBackground() {
       scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: 1.2 },
     },
   );
-  // Pod obsahom žiara zjemnie (čitateľnosť), pri kontakte sa vráti a zväčší na celú obrazovku
+  // Pod obsahom žiara zjemnie (čitateľnosť)
   const full = qs('[data-flow-full]');
-  const footer = qs('[data-footer]');
-  const panel = qs('[data-footer-panel]');
   if (full) {
     gsap.fromTo(
       full,
       { opacity: 1 },
       { opacity: 0.55, ease: 'none', scrollTrigger: { start: 0, end: () => innerHeight * 0.9, scrub: true } },
     );
-    if (footer) {
-      gsap.fromTo(
-        full,
-        { opacity: 0.55, scale: 1 },
-        {
-          opacity: 1,
-          scale: 2.6,
-          ease: 'power1.in',
-          immediateRender: false,
-          scrollTrigger: {
-            trigger: footer,
-            start: 'top bottom',
-            end: 'top top',
-            scrub: 1,
-            onUpdate: (self) => window.dispatchEvent(new CustomEvent('flow:full', { detail: self.progress })),
-          },
-        },
-      );
-    }
-    if (panel) {
-      gsap.fromTo(
-        panel,
-        { '--panel-fill': 1 },
-        {
-          '--panel-fill': 0.35,
-          ease: 'none',
-          scrollTrigger: { trigger: panel, start: 'top 75%', end: 'top 15%', scrub: true },
-        },
-      );
-    }
   }
 
   const sy = gsap.quickTo(vel, 'scaleY', { duration: 0.7, ease: 'power3.out' });
